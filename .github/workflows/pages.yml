@@ -1,0 +1,40 @@
+name: Pages
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      matrix:
+        season: [winter, spring, summer, autumn]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 22 }
+      - run: cd live && node --test sound.test.mjs && node check.mjs walk && node check.mjs regulars && node check.mjs family
+        env: { SEASON: '${{ matrix.season }}' }
+  publish:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: check
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions: { pages: write, id-token: write }
+    environment: { name: github-pages, url: '${{ steps.out.outputs.page_url }}' }
+    steps:
+      - uses: actions/checkout@v5
+      - run: rsync -a --exclude '*.mjs' --exclude 'scenes*.json' --exclude '*.md' live/ site/ # .bin files stay: old browsers need them
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with: { path: site }
+      - id: out
+        uses: actions/deploy-pages@v4

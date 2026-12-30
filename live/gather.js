@@ -1,0 +1,28 @@
+// People who come to one spot and stay a while: on the corner on New Year's Eve (newyear.js), under the awnings in a thunderstorm (shelter.js).
+// Nothing is stored: who stands where, and until when, follows from the date alone. A kind of gathering says how full it is, who comes and how they behave.
+import { dice } from './people.js'
+import { past } from './hog.js'
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), ease = (k) => k * k * (3 - 2 * k), TAU = Math.PI * 2, wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a))
+/** from one way of looking to another, and always round the same side: with one's back to where one is going it could be either */
+export const round = (f, key, a, b, k) => { let d = wrap(b - a); const o = (f.round ??= {})[key]; if (o != null && Math.abs(d - o) > Math.PI) d += TAU * Math.sign(o - d); if (Math.abs(d) > 4.4) d = wrap(d); f.round[key] = d; return a + d * k }
+export class Gathering {
+  /** name: goes before their ids; most: seconds between one group and the next on a place, and how much that varies; id: their own range of numbers */
+  constructor(cast, places, { name, seed, every = [380, 200], id }) { Object.assign(this, { cast, name, id }); this.roll = dice(seed); this.places = places.map((p, i) => ({ ...p, i, period: every[0] + every[1] * this.roll(i, 'period'), off: (every[0] + every[1]) * this.roll(i, 'off'), W: new Map() })); this.off = 1e18; this.gen = 0; this.seen = new Map(); this.walk = []; this.near = []; this.men = []; this.show = null; this.on = false; this.q = 0; this.back = 8; this.lead = 3 * 3600 /* nobody is there longer than that before its moment */ }
+  // to be said by each kind. occasion(now): seconds since its moment, or null; full(h, p): how likely a place is taken; until(at, p, k, till): when they go; folk(p, k, deep); pace
+  until(at, p, k, till) { return till }
+  pace(r) { return .74 + .22 * r }
+  #leaves(p, k) { const at = p.off + this.lap + k * p.period; return this.until(at, p, k, at + p.period * (.5 + .34 * this.roll(p.i, k, 'stay'))) }
+  #visit(p, k) { const key = p.i * 1e6 + k; let v = this.seen.get(key); if (v !== undefined) return v; v = null; this.seen.set(key, v); const r = (q) => this.roll(p.i, k + this.era * 1e3, q), at = p.off + this.lap + k * p.period, h = this.cast.hourAt(at)
+    if (at > this.start - this.lead && r('here') < this.full(h, p)) { let free = -1e9; for (let b = 1; b < this.back; b++) if (this.#visit(p, k - b)) free = Math.max(free, this.#leaves(p, k - b)); const ways = p.ways.filter(([w]) => this.cast.routes[w].when.every((f) => f(h - .05) && f(h + .2))), w = this.choose(ways, r('way')), to = this.#leaves(p, k)
+      if (w && at > free + 20) { const R = past(this.cast, p, w), d = R.line, pace = this.pace(r('pace')), t0 = at - d / pace - 22 * R.cross.filter((c) => c.to < d).length, c = this.cast.at(R, d), deep = Math.sin(c.d) * Math.cos(p.f) - Math.cos(c.d) * Math.sin(p.f) > 0 ? -1 : 1, folk = this.folk(p, k + this.era * 1e3, deep), g = this.cast.trip(`${this.name}${key}/${this.era}/${this.gen}`, this.id + key % 1e6, R, t0, { pace, stops: [{ at: d, till: to - t0, do: 'street', face: p.f, turn: r('turn') * 2 - 1 }], folk, pet: null }), a = g.acts.find((a) => a.do === 'street'); if (a && a.to - a.from > 25) { g.car = true; g.line = d; g.child = false; g.party = this; g.place = p; g.bare = true; g.mid = [p.x - .3 * Math.cos(p.f), p.y - .3 * Math.sin(p.f)]; v = { g, p } } } }
+    if (this.seen.size > 1500) this.seen.clear(); this.seen.set(key, v); return v }
+  choose(ways, r) { return ways[Math.floor(r * ways.length)] }
+  crossing(street, t) { return this.near.map((v) => v.g).filter((g) => g.t0 < t + 40 && g.t0 + g.lasts > t - 3 && g.R.cross.some((c) => c.name === street)) }
+  at(t, now, rate) { this.walk = []; this.near = []; const q = this.occasion(now); this.on = q != null; if (q == null) { this.off = 1e18; return } this.q = q; const { cast } = this
+    // when the day runs fast nobody comes or goes on foot: they are there or not, and fade
+    if (rate > 20 || rate <= 0) { this.off = 1e18; const per = 3600 / Math.max(rate, 1e-6); for (const p of this.places) { const u = now * 2 + this.roll(p.i, 'turn'), b = Math.floor(u), mid = (b + .5 - this.roll(p.i, 'turn')) / 2, on = this.roll(p.i, b, 'here') < this.full(mid, p), k = on ? Math.min((u - b - .02) * per / 1.4, (b + .98 - u) * per / 1.4, 1) : 0; if (k <= 0) continue; const key = p.i + ':' + b; let v = (this.fast ??= new Map()).get(key); if (!v) { const [w] = p.ways, R = past(cast, p, w); if (this.fast.size > 400) this.fast.clear(); this.fast.set(key, v = { id: this.id + p.i * 100 + b % 97, t0: 0, R, stops: [], acts: [{ from: -1e9, to: 1e9, do: 'street', face: p.f, turn: 0 }], pace: .8, folk: this.folk(p, b, 1), pet: null, child: false, car: true, line: R.line, party: this, place: p, mid: [p.x, p.y] }) } this.walk.push({ g: v, w: { d: v.line, v: 0 }, T: t, k: ease(clamp(k)) }) } return }
+    const off = t - now * 3600, start = t - q, era = Math.round(now - q / 3600); if (Math.abs(off - this.off) > .5 || era !== this.era) { this.off = off; this.start = start; this.era = era; this.lap = start - 6 * 3600 /* counted from the same moment, whatever the walking clock says */; this.gen++; this.seen.clear() }
+    for (const p of this.places) { const k = Math.floor((t - p.off - this.lap) / p.period); for (let q = Math.max(0, k - this.back); q <= k + 1; q++) { const v = this.#visit(p, q); if (!v || t < v.g.t0 - 40 || t > v.g.t0 + v.g.lasts + 3) continue; this.near.push(v); const w = t >= v.g.t0 && cast.where(v.g, t); if (w && t < v.g.t0 + v.g.lasts) this.walk.push({ g: v.g, w, T: t, k: 1 }) } } }
+  draw() {}
+  things() { return [] }
+}

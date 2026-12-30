@@ -1,0 +1,76 @@
+/* The Punxsutawney Lantern on newsprint, after small-town weeklies of 1953. Loaded when somebody first picks up the paper */
+@font-face{font-family:LanternName;src:url("fonts/lantern-name.woff2") format("woff2");font-display:block}
+@font-face{font-family:LanternHead;src:url("fonts/lantern-head.woff2") format("woff2");font-display:block}
+@font-face{font-family:LanternSans;src:url("fonts/lantern-sans.woff2") format("woff2");font-display:block}
+#lantern{--ink:#231f1b;--soft:#4b443b;--news:#e6dcc6;--line:#3a342d;width:min(1120px,96vw);max-width:none;height:auto;max-height:94vh;max-height:94dvh;padding:0;border:0;border-radius:3px;background:none;color:var(--ink);overflow:visible;box-shadow:none;display:none;flex-direction:column}
+#lantern[open]{display:flex}
+#lantern .turn{flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 2px 9px;color:#f7e9d1;font-size:13px}
+#lantern .turn div{display:flex;align-items:center;gap:6px}
+#lantern .turn button{min-height:36px;padding:0 13px;border-radius:20px;border:1px solid #ffffff38;background:#101619b8;gap:7px}
+#lantern .turn button:disabled{opacity:.35;cursor:default;color:inherit}
+#lantern .turn .shut{border:0;background:none;min-width:38px;padding:0;justify-content:center}
+#lantern .turn output{font-variant-numeric:tabular-nums;color:#d9d3c5;padding:0 6px;white-space:nowrap}
+#lantern .sheet{position:relative;overflow:auto;overscroll-behavior:contain;padding:22px clamp(16px,3vw,38px) 30px;background-color:var(--news);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75 .5' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .22 0 0 0 0 .1 0 0 0 .34 -.1'/%3E%3C/filter%3E%3Crect width='320' height='320' filter='url(%23n)'/%3E%3C/svg%3E"),linear-gradient(90deg,#00000012,transparent 5% 49.7%,#00000014 50%,transparent 50.4% 95%,#00000012);box-shadow:0 24px 120px #000a;font:15px/1.38 Georgia,"Times New Roman",serif;outline:none;transition:opacity .22s}
+#lantern .sheet.off{opacity:0}
+#lantern .sheet *{text-shadow:none}
+#lantern h2,#lantern h3,#lantern h4,#lantern p{margin:0;letter-spacing:0;color:inherit}
+#lantern :is(.over,.date){display:flex;justify-content:space-between;align-items:baseline;gap:14px}
+#lantern .over{font:9.5px/1.2 LanternSans,sans-serif;letter-spacing:.19em;text-transform:uppercase;color:var(--soft)}
+#lantern .name{font:clamp(31px,7.05vw,82px)/1.02 LanternName,Georgia,serif;text-align:center;letter-spacing:-.012em;margin:7px 0 9px;white-space:nowrap}
+#lantern .date{border:solid var(--line);border-width:1px 0 3px;border-bottom-style:double;padding:4px 2px 4px;font-style:italic;font-size:13.5px}
+#lantern .date span:nth-child(2){text-align:center}
+/* the front of it: a photograph across two columns, the story beside it */
+#lantern .lead{padding:13px 0 15px;border-bottom:1px solid var(--line)}
+#lantern .lead>h3{font:clamp(34px,5.6vw,63px)/.98 LanternHead,Georgia,serif;text-align:center;text-wrap:balance;margin-bottom:6px}
+#lantern .lead>h4{font:clamp(14px,1.55vw,17.5px)/1.22 LanternSans,sans-serif;text-align:center;text-wrap:balance;margin-bottom:13px}
+#lantern .lead .body{display:grid;grid-template-columns:2fr 1fr 1fr;gap:0 25px}
+#lantern .lead .body>*+*{position:relative}
+#lantern .lead .body>*+*:before,#lantern .rest:before{content:"";position:absolute;left:-13px;top:0;bottom:0;border-left:1px solid #3a342d8c}
+#lantern figure{margin:0}
+#lantern figure button{display:block;width:100%;padding:0;min-height:0;border:1px solid var(--line);background:#b9ae98;aspect-ratio:3/2;cursor:pointer}
+#lantern figure canvas{position:static;display:block;width:100%;height:100%;opacity:1;cursor:pointer;touch-action:auto}
+#lantern figcaption{font:bold 11.5px/1.3 Georgia,serif;padding-top:5px}
+#lantern .story p,#lantern .say p{text-align:justify;hyphens:auto;-webkit-hyphens:auto;text-indent:1.1em}
+#lantern .lead .story p{font-size:15.5px}
+#lantern .lead .story p:first-child:first-line{font-weight:bold}
+/* everything else runs on in four columns */
+#lantern .rest{position:relative;columns:4;column-gap:25px;column-rule:1px solid #3a342d8c;padding-top:14px}#lantern .rest:before{display:none}
+#lantern .rest>*{padding-bottom:12px;margin-bottom:12px;position:relative}
+#lantern .rest>*:not(:last-child):after,#lantern .side>*:not(:last-child):after{content:"";display:block;width:52px;margin:12px auto 0;border-top:1px solid var(--line);break-before:avoid}#lantern .side>*+*{margin-top:12px}#lantern .story>section{margin-top:14px}
+#lantern .rest>*{margin-bottom:0}
+#lantern .story h3{font:28px/1.02 LanternHead,Georgia,serif;text-align:center;text-wrap:balance;margin-bottom:6px;break-after:avoid}
+#lantern .story h4{font:12.5px/1.25 LanternSans,sans-serif;text-align:center;text-wrap:balance;margin-bottom:8px;break-after:avoid}
+#lantern .story:nth-of-type(even) h3{font:19.5px/1.12 LanternSans,sans-serif;letter-spacing:-.01em}
+#lantern .story:nth-of-type(even) h4{font:italic bold 13.5px/1.25 Georgia,serif}
+#lantern .kept,#lantern .rest h3,#lantern .rest h4,#lantern .rest li,#lantern .see{break-inside:avoid}#lantern .see{break-before:avoid}
+#lantern .see{display:block;width:max-content;min-height:0;margin:5px 0 0 auto;padding:1px 0;border:0;background:none;font:italic 13px/1.3 Georgia,serif;color:var(--soft);cursor:pointer}
+#lantern .see:after{content:" \203A"}#lantern .see:hover,#lantern .see:focus-visible{color:#7d2f16;text-decoration:underline;text-underline-offset:2px}
+#lantern h3.tag.tag{font:13px/1.2 LanternSans,sans-serif;text-align:center;letter-spacing:.09em;text-transform:uppercase;border:solid var(--line);border-width:2px 0 1px;padding:4px 0 3px;margin-bottom:8px;break-after:avoid}
+#lantern .town button{display:block;width:100%;min-height:0;padding:0;margin:0 0 7px;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;break-inside:avoid}
+#lantern .town button:before{content:"\2022";margin-right:.45em}
+#lantern .town button:hover,#lantern .week button:hover{color:#7d2f16;background:none}
+#lantern .week button{display:grid;grid-template-columns:3.6em 1fr;width:100%;min-height:0;padding:2px 0;border:0;background:none;color:inherit;font:13.5px/1.3 Georgia,serif;text-align:left;border-bottom:1px dotted #3a342d80;cursor:pointer}
+#lantern .week p{font-size:13px;font-style:italic;margin-top:7px;text-align:center;text-wrap:balance}
+#lantern dl{margin:0;display:grid;grid-template-columns:3.8em 1fr;gap:4px 0;font-size:14px;line-height:1.32}#lantern dt{font-weight:bold}#lantern dd{margin:0}
+#lantern .box{border:1px solid var(--line);outline:3px double var(--line);outline-offset:2px;margin:3px 5px 0;padding:10px 12px 11px;break-inside:avoid}
+#lantern .box h3{font:italic 19px/1.1 Georgia,serif;text-align:center;margin-bottom:6px}#lantern .box p{font-size:14px;text-wrap:pretty}#lantern .box b{font:17px/1.1 LanternHead,Georgia,serif;display:block;text-align:center;margin-bottom:4px}
+#lantern .say p{font-style:italic;text-indent:0;text-align:left;font-size:15.5px;text-wrap:pretty}#lantern .story>section p,#lantern .lead .story>section p{text-indent:0;text-align:left;font-size:15px}#lantern .story>.small p,#lantern .lead .story>.small p{font-size:14px}
+#lantern .face h3:not(.tag){font:24px/1 LanternHead,Georgia,serif;text-align:center}#lantern .face h4{font:italic 13.5px/1.3 Georgia,serif;text-align:center;margin-bottom:7px}
+#lantern .small p{font-size:13.5px;line-height:1.32;margin-bottom:6px}#lantern .small b{font:11.5px/1 LanternSans,sans-serif;letter-spacing:.02em}
+#lantern .ad{break-inside:avoid;text-align:center}
+#lantern .ad div{border:2px solid var(--line);padding:13px 8px 12px;margin-top:2px}
+#lantern .ad b{display:block;font:34px/1 LanternHead,Georgia,serif}#lantern .ad i{display:block;font:italic 15px/1.2 Georgia,serif}#lantern .ad span{display:block;font:12.5px/1.35 LanternSans,sans-serif;margin-top:4px}
+#lantern .ad.plain div{border-width:1px;outline:1px solid var(--line);outline-offset:-5px}
+#lantern .ad.coal div{border-width:5px;padding:15px 6px 14px}#lantern .ad.coal b{font:66px/.86 LanternSans,sans-serif;letter-spacing:.05em;margin-right:-.05em}#lantern .ad.coal span{font-size:15px;margin-top:8px}
+#lantern .foot{border-top:3px double var(--line);margin-top:14px;padding-top:7px;font-size:12px;line-height:1.4;text-align:center;color:var(--soft);text-wrap:balance}
+@media(max-width:1000px){#lantern .rest{columns:3}#lantern .lead .body{grid-template-columns:3fr 2fr}#lantern .lead .body{grid-template-rows:auto 1fr}#lantern .lead .body>.story{grid-area:1/2/3/3}#lantern .lead .side{grid-area:2/1/3/2;margin-top:12px}#lantern .lead .body>.side:before{display:none}}
+@media(max-width:760px){#lantern .rest{columns:2}}
+@media(max-width:560px){
+  #lantern{width:100vw;max-height:100vh;max-height:100dvh;height:100dvh;border-radius:0}#lantern .turn{padding:max(6px,env(safe-area-inset-top)) 8px 6px}#lantern .turn button{min-height:42px;padding:0 12px}#lantern .turn button span{display:none}#lantern .turn .shut{min-width:42px}
+  #lantern .sheet{flex:1;padding:13px 15px calc(26px + env(safe-area-inset-bottom));font-size:16px;line-height:1.42}
+  #lantern .over{display:none}#lantern .name{font-size:7.35vw;margin:2px 0 8px}#lantern .date{font-size:12.5px;justify-content:center}#lantern .date span:not(:nth-child(2)){display:none}
+  #lantern .lead>h3{font-size:clamp(33px,11vw,46px)}#lantern .lead>h4{font-size:14.5px}#lantern .lead .body{display:block}#lantern .lead .body>*+*{margin-top:12px}#lantern .lead .body>*+*:before{display:none}#lantern .lead .story p{font-size:16.5px}
+  #lantern .rest{columns:1}#lantern .story p,#lantern .say p{text-align:left;hyphens:manual;-webkit-hyphens:manual}#lantern .story h3{font-size:31px}#lantern .story:nth-of-type(even) h3{font-size:22px}#lantern .story h4{font-size:13.5px}
+  #lantern .see{font-size:15px;padding:7px 0}#lantern .town button{padding:4px 0;margin-bottom:3px}#lantern .week button{font-size:15px;padding:6px 0}#lantern dl{font-size:15px}#lantern .small p,#lantern .box p{font-size:15px}#lantern .foot{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){#lantern .sheet{transition:none}}

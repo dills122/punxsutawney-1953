@@ -1,0 +1,9 @@
+{
+  "component": "overlay",
+  "version": "0.1.0-preview.2",
+  "commit": "0ad649de21862a39eb224cbfd925390a194b9126",
+  "files": {
+    "page/overlay/controls.js": "3a9e1cc829b3732ca640755b2e898b9ff8fc03dac5c8e12fc7cf493ffc361294",
+    "page/overlay/controls.css": "3716adc3c75c45d026590eb1d74f09618f349bfd38a363f6ad049336afe24505"
+  }
+}

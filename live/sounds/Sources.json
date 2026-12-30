@@ -1,0 +1,360 @@
+{
+  "recordings": {
+    "0166": {
+      "id": "0166",
+      "name": "Heels #1",
+      "credit": "Joseph Sardin",
+      "source": "https://bigsoundbank.com/heels-s0166.html",
+      "download": "https://bigsoundbank.com/UPLOAD/mp3/0166.mp3",
+      "license": "CC0 1.0",
+      "sha256": "f906a60066ac22619a4f70ce6ff27a4df82af336ffa1b9123555eeec29f8a238"
+    },
+    "0189": {
+      "id": "0189",
+      "name": "Car, Starting and Departure",
+      "credit": "Joseph Sardin",
+      "source": "https://bigsoundbank.com/car-starting-and-departure-s0189.html",
+      "download": "https://bigsoundbank.com/UPLOAD/mp3/0189.mp3",
+      "license": "CC0 1.0",
+      "sha256": "5c2cb80e518c1757911f22f85ef0bc92e455478280b63ed7fa9fbe9db0c37a0a"
+    },
+    "0655": {
+      "id": "0655",
+      "name": "Car door",
+      "credit": "Joseph Sardin",
+      "source": "https://bigsoundbank.com/car-door-s0655.html",
+      "download": "https://bigsoundbank.com/UPLOAD/mp3/0655.mp3",
+      "license": "CC0 1.0",
+      "sha256": "87b7b9755d67ef390b356e11f6f469d16ba4e8c7139eef1c4c1bf89f95b71ad3"
+    },
+    "0908": {
+      "id": "0908",
+      "name": "Wind in Tall Grass",
+      "credit": "Joseph Sardin",
+      "source": "https://bigsoundbank.com/wind-in-tall-grass-s0908.html",
+      "download": "https://bigsoundbank.com/UPLOAD/mp3/0908.mp3",
+      "license": "CC0 1.0",
+      "sha256": "153ec87a4b9889efa6c7fa3c9f7115d24a234f25d3178de0056d8cf7f30cd6c1"
+    },
+    "1019": {
+      "id": "1019",
+      "name": "Summer Rain on Terrace",
+      "credit": "Joseph Sardin",
+      "source": "https://bigsoundbank.com/summer-rain-on-terrace-s1019.html",
+      "download": "https://bigsoundbank.com/UPLOAD/mp3/1019.mp3",
+      "license": "CC0 1.0",
+      "sha256": "b3050713d6303cde08379b0e45db568a216ca9d8068d2b93eb37c38a3edbe979"
+    },
+    "1289": {
+      "id": "1289",
+      "name": "Rain on concrete",
+      "credit": "Joseph Sardin",
+      "source": "https://bigsoundbank.com/rain-on-concrete-s1289.html",
+      "download": "https://bigsoundbank.com/UPLOAD/mp3/1289.mp3",
+      "license": "CC0 1.0",
+      "sha256": "ba40d67b99bb5f00b1b89d96fa8da2e3476d4e198ff48b77c9f7e20e9cfd657a"
+    },
+    "1450": {
+      "id": "1450",
+      "name": "Strong wind and trees #1",
+      "credit": "Joseph Sardin",
+      "source": "https://bigsoundbank.com/strong-wind-and-trees-1-s1450.html",
+      "download": "https://bigsoundbank.com/UPLOAD/mp3/1450.mp3",
+      "license": "CC0 1.0",
+      "sha256": "92a06b3ea63d4e9faae7e6dfc305bd18ecf17d30fb07f95fd5693017624c26be"
+    },
+    "2968": {
+      "id": "2968",
+      "name": "Outside Talks #1",
+      "credit": "Joseph Sardin",
+      "source": "https://bigsoundbank.com/outside-talks-1-s2968.html",
+      "download": "https://bigsoundbank.com/UPLOAD/mp3/2968.mp3",
+      "license": "CC0 1.0",
+      "sha256": "a2c44110b3bbb9d4f604a8b161168fde7e2d39836c5b8fd8c2f1dbe2b30e4cc0"
+    },
+    "2970": {
+      "id": "2970",
+      "name": "Outside talks #3",
+      "credit": "Joseph Sardin",
+      "source": "https://bigsoundbank.com/outside-talks-3-s2970.html",
+      "download": "https://bigsoundbank.com/UPLOAD/mp3/2970.mp3",
+      "license": "CC0 1.0",
+      "sha256": "7835178e24f984b49a8e0bc31e2a60e4b865be27553d8948892c361bfb86377a"
+    },
+    "2986": {
+      "id": "2986",
+      "name": "Car passing 50km/h #2",
+      "credit": "Joseph Sardin",
+      "source": "https://bigsoundbank.com/car-passing-50km-h-2-s2986.html",
+      "download": "https://bigsoundbank.com/UPLOAD/mp3/2986.mp3",
+      "license": "CC0 1.0",
+      "sha256": "e32ca8e763e06571f5b8c22189843215de0e9c9c8d4802783c6984f94efd74db"
+    },
+    "2989": {
+      "id": "2989",
+      "name": "Car passing 50km/h #5",
+      "credit": "Joseph Sardin",
+      "source": "https://bigsoundbank.com/car-passing-50km-h-5-s2989.html",
+      "download": "https://bigsoundbank.com/UPLOAD/mp3/2989.mp3",
+      "license": "CC0 1.0",
+      "sha256": "a5e0cc11e63dfa35449216906eb97496d503efa03c0a5aa791f367e445ec8032"
+    },
+    "2992": {
+      "id": "2992",
+      "name": "Car passing 50km/h #8",
+      "credit": "Joseph Sardin",
+      "source": "https://bigsoundbank.com/car-passing-50km-h-8-s2992.html",
+      "download": "https://bigsoundbank.com/UPLOAD/mp3/2992.mp3",
+      "license": "CC0 1.0",
+      "sha256": "512b4a06a2466a5514aeb4792abcbf2025b2cc5a3af4d71c61284d625c7cdd99"
+    },
+    "2996": {
+      "id": "2996",
+      "name": "Car Passing 50km/h #12",
+      "credit": "Joseph Sardin",
+      "source": "https://bigsoundbank.com/car-passing-50km-h-12-s2996.html",
+      "download": "https://bigsoundbank.com/UPLOAD/mp3/2996.mp3",
+      "license": "CC0 1.0",
+      "sha256": "51576a4a67815574c477207473b44c7e01a4a928671c7cb7335ce4740596c25c"
+    },
+    "3001": {
+      "id": "3001",
+      "name": "Car passing 50km/h #15",
+      "credit": "Joseph Sardin",
+      "source": "https://bigsoundbank.com/car-passing-50km-h-15-s3001.html",
+      "download": "https://bigsoundbank.com/UPLOAD/mp3/3001.mp3",
+      "license": "CC0 1.0",
+      "sha256": "203fdac6394350856f1255eb1cd47574298a7ef2e24853bcae77c07a1aa4b97c"
+    },
+    "3363": {
+      "id": "3363",
+      "name": "Steps in the snow #3",
+      "credit": "Joseph Sardin",
+      "source": "https://bigsoundbank.com/steps-in-the-snow-3-s3363.html",
+      "download": "https://bigsoundbank.com/UPLOAD/mp3/3363.mp3",
+      "license": "CC0 1.0",
+      "sha256": "2db163dcddaee49a37d11a94d5a854855ae94095e14b3b07ca2c22254bbaf373"
+    },
+    "3515": {
+      "id": "3515",
+      "name": "Crowd of 50-60 People #1",
+      "credit": "Joseph Sardin",
+      "source": "https://bigsoundbank.com/crowd-of-50-60-people-1-s3515.html",
+      "download": "https://bigsoundbank.com/UPLOAD/mp3/3515.mp3",
+      "license": "CC0 1.0",
+      "sha256": "fe32b490d9e07b55a7d1f9f1d31682b1b2bd6e9349339791a95c29be37a280fb"
+    },
+    "jazz2": {
+      "id": "jazz2",
+      "name": "2 (jazz)",
+      "credit": "HoliznaCC0",
+      "source": "https://freemusicarchive.org/music/holiznacc0/busted-guitar-jazz/2-jazz/",
+      "download": "https://files.freemusicarchive.org/storage-freemusicarchive-org/tracks/RAhpT3UVJ6LGPxXrM8atr526kdskbJTAs1Fw1QRw.mp3",
+      "license": "CC0 1.0",
+      "sha256": "13ef86dc8f7dff2142e92bce2d96f27ef2337dad6cc0f70d091bba669811b743"
+    },
+    "jazz3": {
+      "id": "jazz3",
+      "name": "3 (jazz)",
+      "credit": "HoliznaCC0",
+      "source": "https://freemusicarchive.org/music/holiznacc0/busted-guitar-jazz/3-jazz/",
+      "download": "https://files.freemusicarchive.org/storage-freemusicarchive-org/tracks/gWykWiyFIQwOsAHlAKIDpFoP0bFz3sH38oqfytFF.mp3",
+      "license": "CC0 1.0",
+      "sha256": "2a890124ea49fb110ea6f1e1e3593acab51ea2fb7f30ba299d482b2b71eb6f85"
+    },
+    "still": {
+      "id": "still",
+      "name": "Still Life ( Lofi , Chill , Nostalgic )",
+      "credit": "HoliznaCC0",
+      "source": "https://freemusicarchive.org/music/holiznacc0/public-domain-lofi/still-life-lofi-chill-nostalgic/",
+      "download": "https://files.freemusicarchive.org/storage-freemusicarchive-org/tracks/X2xAunfMENT4KSm1XpnQC2qUUC4hcMVbDXBMw9GI.mp3",
+      "license": "CC0 1.0",
+      "sha256": "f33eb15592fac175217781fc976df2f6a4336eb716b57887b57691e5fc572c47"
+    },
+    "wet": {
+      "id": "wet",
+      "name": "Wetlands ( Lofi , Calm , Relaxed )",
+      "credit": "HoliznaCC0",
+      "source": "https://freemusicarchive.org/music/holiznacc0/public-domain-lofi/wetlands-lofi-calm-relaxed/",
+      "download": "https://files.freemusicarchive.org/storage-freemusicarchive-org/tracks/4ZpahEeu0NHfAIjJXrlAvVUg8C4y71ycbjonRGke.mp3",
+      "license": "CC0 1.0",
+      "sha256": "81d8e723ebc2dc92eec354261b3df983b3a418981fbae6fc3476ae73a1979ca8"
+    }
+  },
+  "samples": {
+    "plaza": {
+      "sources": [
+        "2968",
+        "2970"
+      ],
+      "seconds": 69.8,
+      "edit": "Overlapping takes with offsets in seconds [('2968', 4, 0, 0), ('2970', 110, -1, 1), ('2968', 138, -1, 1), ('2970', 9, -2, 0)]. Stereo balance, dynamic leveling, 150–2780 Hz, 5 s equal-power splice. Re-leveled, joined.",
+      "path": "plaza.mp3",
+      "sha256": "0252c8799da46a7acbfcd4aeef6e293b4afc26622ac10b0d12d49c7d0702f319"
+    },
+    "hushed": {
+      "sources": [
+        "3515",
+        "2968",
+        "2970"
+      ],
+      "seconds": 55.8,
+      "edit": "Overlapping takes with offsets in seconds [('3515', 11, -2, 0), ('2968', 33, 0, 0), ('2970', 156, 0, 1)]. Stereo balance, dynamic leveling, 150–1460 Hz, 5 s equal-power splice. Re-leveled, joined.",
+      "path": "hushed.mp3",
+      "sha256": "080f3e007ff5e5fdf9d2b2ef52c7e78c4f996f401ebb02c6163079c108998c91"
+    },
+    "leaves": {
+      "sources": [
+        "0908"
+      ],
+      "seconds": 48.0,
+      "edit": "4 s start, 260–7100 Hz, spliced, gentle saturation.",
+      "path": "leaves.mp3",
+      "sha256": "05309875f06c40b69481e6c6b3b85ef6e7c0a086fb7c732db48bf91755c84e53"
+    },
+    "wind": {
+      "sources": [
+        "1450"
+      ],
+      "seconds": 59.0,
+      "edit": "7 s start, 165–4700 Hz, spliced, gentle saturation.",
+      "path": "wind.mp3",
+      "sha256": "4dbfe4cb3badad31e8d05df1580723852fe28d5f88289286199ee6b6dc88edc4"
+    },
+    "rain": {
+      "sources": [
+        "1019"
+      ],
+      "seconds": 50.0,
+      "edit": "0 s start, 270–6500 Hz, spliced, gentle saturation.",
+      "path": "rain.mp3",
+      "sha256": "01fb841330ee9a6413d15bda1cb5300088580a625b241d5d82d33c6dc6c5d32b"
+    },
+    "sill": {
+      "sources": [
+        "1289"
+      ],
+      "seconds": 33.0,
+      "edit": "0 s start, 390–7300 Hz, spliced, gentle saturation.",
+      "path": "sill.mp3",
+      "sha256": "09c3b9b3307c90ffe2b710f6855455a0e1314728f7bcf8c35f2c3f776a65b4fb"
+    },
+    "car0": {
+      "sources": [
+        "2986"
+      ],
+      "seconds": 4.8,
+      "edit": "6.28 s start, 138–8550 Hz, mono, envelope and peak control.",
+      "path": "car0.mp3",
+      "sha256": "b95e5ff7171608c5958278b1a0888219a252daae7a9a25c874b60c99b0847d95"
+    },
+    "car1": {
+      "sources": [
+        "2996"
+      ],
+      "seconds": 4.8,
+      "edit": "5.02 s start, 138–8550 Hz, mono, envelope and peak control.",
+      "path": "car1.mp3",
+      "sha256": "3aacdf81e689ca4da4eac9e81219747221a39f93e5737a718923537b9b13047d"
+    },
+    "car3": {
+      "sources": [
+        "2989"
+      ],
+      "seconds": 4.8,
+      "edit": "8.55 s start, 138–8550 Hz, mono, envelope and peak control.",
+      "path": "car3.mp3",
+      "sha256": "cb46e715f2e4776d957ea64209561f55f8dc52bb496d120e83b75d3697fd0aa9"
+    },
+    "car4": {
+      "sources": [
+        "2992"
+      ],
+      "seconds": 4.8,
+      "edit": "11.37 s start, 138–8550 Hz, mono, envelope and peak control.",
+      "path": "car4.mp3",
+      "sha256": "35f44ffd8ac97c17251a0f3dd0c0b4a1cf1612268f1035c9c6c60f387087d465"
+    },
+    "car7": {
+      "sources": [
+        "3001"
+      ],
+      "seconds": 4.8,
+      "edit": "13.50 s start, 138–8550 Hz, mono, envelope and peak control.",
+      "path": "car7.mp3",
+      "sha256": "bf226abb1f2e71d4ea858a6fcdcb51d795e4c17e5e15fd54ebc8577f1416139b"
+    },
+    "start": {
+      "sources": [
+        "0189"
+      ],
+      "seconds": 13.8,
+      "edit": "0.02 s start, 140–4250 Hz, mono, envelope and peak control.",
+      "path": "start.mp3",
+      "sha256": "e3ee53ee4dca8556a9d688bee52125cb60981e6bee6769aea780ce0f97e7c56c"
+    },
+    "door": {
+      "sources": [
+        "0655"
+      ],
+      "seconds": 0.96,
+      "edit": "3.26 s start, 145–3650 Hz, mono, envelope and peak control.",
+      "path": "door.mp3",
+      "sha256": "ceb9d9702928c94db27c319272dddc1d9c90e8045aaab2f2de5321ebf07d8055"
+    },
+    "heel": {
+      "sources": [
+        "0166"
+      ],
+      "seconds": 5.2,
+      "edit": "0.05 s start, 155–4850 Hz, mono, envelope and peak control.",
+      "path": "heel.mp3",
+      "sha256": "211b6b8286b3ad698fd15ebd698948a18c5fe8f74250a4316f150e30af5b5bea"
+    },
+    "crunch": {
+      "sources": [
+        "3363"
+      ],
+      "seconds": 5.2,
+      "edit": "3.00 s start, 155–3560 Hz, mono, envelope and peak control.",
+      "path": "crunch.mp3",
+      "sha256": "728df1afe83c449b543924668549c04efa381a3fd629956a888b61730dc05024"
+    },
+    "jazz2": {
+      "sources": [
+        "jazz2"
+      ],
+      "seconds": 164.065,
+      "edit": "Warm EQ, gentle dynamic control, opening and closing fades.",
+      "path": "jazz2.mp3",
+      "sha256": "25d592051443c980850a736152490448fb7491622a9696a38017e619e149ca4a"
+    },
+    "jazz3": {
+      "sources": [
+        "jazz3"
+      ],
+      "seconds": 162.145,
+      "edit": "Warm EQ, gentle dynamic control, opening and closing fades.",
+      "path": "jazz3.mp3",
+      "sha256": "a19ded1fe54da222b9ba080a05255c22266a2c2f18f170fd026ab4981bc1cbf9"
+    },
+    "still": {
+      "sources": [
+        "still"
+      ],
+      "seconds": 134.833,
+      "edit": "Warm EQ, gentle dynamic control, opening and closing fades.",
+      "path": "still.mp3",
+      "sha256": "63a086f35c8bd3221c1a0a014262389926d86873f337f362beca4000ed13f21d"
+    },
+    "wet": {
+      "sources": [
+        "wet"
+      ],
+      "seconds": 163.945,
+      "edit": "Warm EQ, gentle dynamic control, opening and closing fades.",
+      "path": "wet.mp3",
+      "sha256": "e330eb18648c162af35d9fcb94ec8a3503a8fc019ca98a84965ff2ecfae10213"
+    }
+  }
+}

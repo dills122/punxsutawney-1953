@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Films from Punxsutawney, 1953</title>
+<meta name="description" content="Seven short films from a living painting of downtown Punxsutawney, Pennsylvania, as it was in 1953: an autumn day, Groundhog Day, New Year’s Eve, spring, summer, fog, and two families in town.">
+<link rel="canonical" href="https://dills122.github.io/punxsutawney-1953/films/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Films from Punxsutawney, 1953">
+<meta property="og:description" content="An autumn day, Groundhog Day, New Year’s Eve, spring, summer, fog, and two families in town.">
+<meta property="og:url" content="https://dills122.github.io/punxsutawney-1953/films/">
+<meta property="og:image" content="https://dills122.github.io/punxsutawney-1953/films/groundhog-day.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#12141c">
+<link rel="icon" href="../icon.png">
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}
+body{margin:0;background:#12141c;color:#efe6d2;font:17px/1.55 Georgia,serif}
+main{max-width:1180px;margin:0 auto;padding:clamp(28px,6vw,72px) clamp(16px,4vw,40px) 72px}
+h1{margin:0;font-size:clamp(28px,5vw,44px);line-height:1.15;font-weight:normal;text-wrap:balance}header p{max-width:38em;margin:.7em 0 0;color:#d8cdb8}
+a{color:#e8c68e;text-underline-offset:.18em}a:focus-visible,video:focus-visible{outline:2px solid #e0b978;outline-offset:3px}
+.go{display:inline-block;margin-top:22px;padding:8px 20px;border-radius:99px;background:#e0b978;color:#1b1610;text-decoration:none}.go:hover{background:#ecca90}
+section{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 32px;margin-top:48px}figure{margin:0;scroll-margin-top:20px}figure.wide{grid-column:1/-1}
+video{display:block;width:100%;aspect-ratio:16/9;background:#0b0c12;border-radius:6px}figcaption{margin-top:12px;color:#d8cdb8;font-size:16px}h2{margin:0 0 .15em;font-size:21px;font-weight:normal;color:#efe6d2}figcaption p{margin:0;max-width:44em}.full{font-size:14px;color:#c9bfa9;margin-top:.4em}
+footer{margin-top:56px;color:#c9bfa9;font-size:14px;max-width:52em}
+@media(max-width:760px){section{grid-template-columns:minmax(0,1fr);gap:36px}}
+</style>
+<main>
+<header><h1>Films from Punxsutawney, 1953</h1>
+<p>Seven short films of the living painting. They have no sound, though the painting does. Its own days are never the same twice, so what you see here may not be what you find there.</p>
+<a class="go" href="../">Open the living painting</a></header>
+<section>
+<figure id="families" class="wide"><video controls playsinline muted preload="metadata" poster="families.jpg" src="families.mp4" aria-label="The Moores and the Steeles"></video><figcaption><h2>The Moores and the Steeles</h2><p>In real time: a Saturday trip to town from Plumville, a load of coal going down the chute, a Friday evening soda, and the walk to church.</p><p class="full">1:37</p></figcaption></figure>
+<figure id="a-day"><video controls playsinline muted preload="none" poster="a-day.jpg" src="a-day.mp4" aria-label="An autumn day"></video><figcaption><h2>An autumn day</h2><p>One Saturday in October, from before dawn to after midnight.</p><p class="full">0:50</p></figcaption></figure>
+<figure id="groundhog-day"><video controls playsinline muted preload="none" poster="groundhog-day.jpg" src="groundhog-day.mp4" aria-label="Groundhog Day"></video><figcaption><h2>Groundhog Day</h2><p>The signs go up, the crowd comes early, and the club marches down Mahoning.</p><p class="full">1:45</p></figcaption></figure>
+<figure id="new-years-eve"><video controls playsinline muted preload="none" poster="new-years-eve.jpg" src="new-years-eve.mp4" aria-label="New Year’s Eve"></video><figcaption><h2>New Year’s Eve</h2><p>Paper hats, a hush at midnight, and colored paper in the air.</p><p class="full">1:00</p></figcaption></figure>
+<figure id="spring"><video controls playsinline muted preload="none" poster="spring.jpg" src="spring.mp4" aria-label="Spring"></video><figcaption><h2>Spring</h2><p>From bare March to a warm evening in May.</p><p class="full">1:02</p></figcaption></figure>
+<figure id="summer"><video controls playsinline muted preload="none" poster="summer.jpg" src="summer.mp4" aria-label="Summer"></video><figcaption><h2>Summer</h2><p>A thunderstorm, the festival, and fireworks on the Fourth.</p><p class="full">1:39</p></figcaption></figure>
+<figure id="fog-and-veterans"><video controls playsinline muted preload="none" poster="fog-and-veterans.jpg" src="fog-and-veterans.mp4" aria-label="Fog and the veterans"></video><figcaption><h2>Fog and the veterans</h2><p>Fog in the valley until it burns off, and the banners on the lamp posts.</p><p class="full">0:34</p></figcaption></figure>
+</section>
+<footer>Streets and buildings from <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, © OpenStreetMap contributors, ODbL. The people are made up. How it is made, and the code: <a href="https://github.com/dills122/punxsutawney-1953">punxsutawney-1953 on GitHub</a>.</footer>
+</main>
+<script>const all = [...document.querySelectorAll('video')]; for (const v of all) v.onplay = () => { for (const o of all) if (o !== v) o.pause() }</script>
+</html>
