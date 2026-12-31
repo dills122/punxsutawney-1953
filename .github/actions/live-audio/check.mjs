@@ -43,16 +43,14 @@ async function open(query, touch = false) {
     })
     page.on('close', () => { if (accepted) for (const msg of issues) errors.add(msg) })
     await page.addInitScript(installMeter)
-    // Fully render the real-clock test. In the extra channel isolation
-    // scenes on CPU-only hosts, keep running the simulation, camera and
-    // Web Audio but omit WebGL pixel shading in this test tab only.
+    // Render the real-clock touch check normally. In the extra mixer
+    // tabs on software WebGL hosts, omit only the GPU draws. Keep the
+    // scene loop, real clock, controls and Web Audio running unmodified.
     if (!touch && process.env.GITHUB_ACTIONS) await page.addInitScript(() => {
-      const getContext = HTMLCanvasElement.prototype.getContext
-      HTMLCanvasElement.prototype.getContext = function (type, ...options) {
-        const gl = getContext.call(this, type, ...options)
-        if (type === 'webgl2' && gl) gl.enable(gl.RASTERIZER_DISCARD)
-        return gl
-      }
+      if (!window.WebGL2RenderingContext) return
+      const gl = WebGL2RenderingContext.prototype
+      for (const method of ['drawArrays', 'drawElements', 'drawArraysInstanced',
+        'drawElementsInstanced', 'drawRangeElements']) gl[method] = () => {}
     })
     if (EXPECTED_REVISION) target.searchParams.set('lpCheck', EXPECTED_REVISION + '-' + attempt)
     const response = await page.goto(target.href, { waitUntil: 'domcontentloaded', timeout: 90000 })
@@ -227,10 +225,16 @@ async function dynamics(page, { controls, muted, street }) {
   const fixed = await status()
   assert(near.zoom > fixed.zoom, 'Camera focus did not change the audio perspective')
   await scene(page, profile.quiet)
-  await page.waitForTimeout(4200)
-  const quiet = await status()
+  // The preset takes effect on simulation frames, which may be slow on CI.
+  // A single pedestrian leaving a busy street does not prove the transition.
+  const until = Date.now() + 60000
+  let quiet
+  do {
+    await page.waitForTimeout(quiet ? 1000 : 4200)
+    quiet = await status()
+  } while (quiet.people > day.people / 2 && Date.now() < until)
   console.log('After hours', quiet)
-  assert(quiet.people < day.people, 'Expected fewer people after hours')
+  assert(day.people > 0 && quiet.people <= day.people / 2, 'Expected at least half the daytime crowd to leave after hours')
   for (const sample of [day, quiet]) {
     assert(Number.isFinite(sample.crowd) && Number.isFinite(sample.traffic), 'Missing mix activity')
     if (!sample.people) assert.equal(sample.crowd, 0, 'Crowd on an empty street')
