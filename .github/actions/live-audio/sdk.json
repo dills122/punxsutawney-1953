@@ -1,14 +1,14 @@
 {
   "component": "live-audio",
-  "version": "0.1.1",
-  "commit": "0350a835662316484618d63945291ceb85aaffa4",
+  "version": "0.1.2",
+  "commit": "7998dd2e585b6e3c417154e8e2a0b164cf77c6f6",
   "files": {
     ".github/actions/live-audio/.gitignore": "4d56952b0fb13bf8f9b6c13a6d4c34a075bac3af447636a1df4335d7576e2f97",
     ".github/actions/live-audio/action.yml": "f6b1ae3250182597cbdede0d4b323b8f0984bb688db9b68780aac1530c22a75f",
-    ".github/actions/live-audio/check.mjs": "ea35c9f8ce56ffbe0d8e6d023fc4c418bd271a23f392a6d6c881183666b17f25",
-    ".github/actions/live-audio/meter.mjs": "88a618fc20347ba1e3fadbba16b3d7f5d38ec3aeb3045a96280fff622e1b2a4d",
+    ".github/actions/live-audio/check.mjs": "a460f211a1019b29175446f6621152769000fe9acbd4d8198928d023d8d37340",
+    ".github/actions/live-audio/meter.mjs": "9482c181674df4e71b41094653a7615f94c04ae6a455cc83709e583f9ef47e8f",
     ".github/actions/live-audio/stamp.mjs": "d7563b3969954b90a238654056ff0f2e27e7ffaf9517f4635a7c20c30c6ca748",
-    ".github/actions/live-audio/package.json": "583d576f54b20f9b0bda961b03b882213453d99b38a3a89df06d1ff262202028",
-    ".github/actions/live-audio/package-lock.json": "23ab3600a508f96580d50ceb47fcd6d6126a7f7fb50837e64c402fac6e529cb7"
+    ".github/actions/live-audio/package.json": "0272c1e84402f3eccb9f5be575a7d65d668bd458ab4461a3eeeb7d6d8f237035",
+    ".github/actions/live-audio/package-lock.json": "293e13f5aaaebfb0fb77f9c4b7c00344c07ceb582cc6c1b2e0681ccb34ca2098"
   }
 }

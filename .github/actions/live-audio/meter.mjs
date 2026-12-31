@@ -9,29 +9,43 @@ export function installMeter() {
     if (dest === this.context.destination && this.context instanceof AudioContext) {
       if (!taps.has(dest)) {
         const node = this.context.createAnalyser()
-        node.fftSize = 4096
-        taps.set(dest, { node, samples: new Float32Array(node.fftSize) })
+        node.fftSize = 32768
+        taps.set(dest, { node, last: 0, samples: new Float32Array(node.fftSize) })
       }
       connect.call(this, taps.get(dest).node, args[0] ?? 0)
     }
     return result
   }
-  setInterval(() => {
-    let power = 0
-    for (const { node, samples } of taps.values()) {
-      if (node.context.state !== 'running') continue
+  // Read contiguous, non-overlapping blocks of the audio clock. A single
+  // callback can recover eight blocks after an expensive WebGL frame.
+  const block = 4096
+  function sample() {
+    for (const tap of taps.values()) {
+      const { node, samples } = tap
+      const ctx = node.context
+      if (ctx.state !== 'running') continue
+      const now = Math.floor(ctx.currentTime * ctx.sampleRate)
+      const count = Math.min(Math.floor((now - tap.last) / block), samples.length / block)
+      if (count <= 0) continue
+      tap.last = now
       node.getFloatTimeDomainData(samples)
-      let sum = 0
-      for (const value of samples) sum += value * value
-      power += sum / samples.length
+      for (let i = samples.length - count * block; i < samples.length; i += block) {
+        let sum = 0
+        for (let j = i; j < i + block; j++) sum += samples[j] ** 2
+        frames.push(10 * Math.log10(sum / block + 1e-15))
+      }
     }
-    frames.push(10 * Math.log10(power + 1e-15))
-    if (frames.length > 200) frames.shift()
-  }, 70)
+    if (frames.length > 200) frames = frames.slice(-200)
+  }
+  setInterval(sample, 125)
   window.liveMeter = {
-    reset() { frames = [] },
+    reset() {
+      frames = []
+      for (const [dest, tap] of taps)
+        tap.last = Math.ceil(dest.context.currentTime * dest.context.sampleRate)
+    },
     reading() {
-      // A single click, a frozen tab or one loud frame cannot pass.
+      sample()
       const states = [...taps.keys()].map(d => d.context.state)
       const levels = [...frames].sort((a, b) => b - a)
       return { states, count: levels.length, peak: levels[0], sustained: levels[5] }
@@ -39,15 +53,17 @@ export function installMeter() {
   }
 }
 
-export async function measure(page, label, floor, settle = 2000, attempts = 15) {
+export async function measure(page, label, floor, settle = 2000, attempts = 15, cue) {
   const silent = floor === null
   await page.waitForTimeout(settle)
   await page.evaluate(() => window.liveMeter.reset())
+  if (cue) await cue()
   if (silent) attempts = Math.min(attempts, 5)
   let data
   for (let attempt = 0; attempt < attempts; attempt++) {
     await page.waitForTimeout(1100)
     data = await page.evaluate(() => window.liveMeter.reading())
+    if (silent && data.states.length && data.states.every(s => s === 'suspended') && !data.count) return -150
     if (data.count < 10 || !data.states.length) continue
     if (silent ? data.peak < -90 : data.sustained > floor && data.states.includes('running'))
       return Math.round(silent ? data.peak : data.sustained)
