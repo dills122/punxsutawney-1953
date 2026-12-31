@@ -9,17 +9,11 @@ import { FOLK } from './today.js'
 import { dayName } from './words.js'
 import { dayAt } from './book.js'
 import { ladder, Pace, SLIDES } from './pace.js'
-const $ = (s) => document.querySelector(s), el = (tag, text, more = {}) => Object.assign(document.createElement(tag), { textContent: text, ...more }), hours = (s) => { const [h, m = 0] = String(s).split(':').map(Number); return h + m / 60 }
+const $ = (s) => document.querySelector(s), el = (tag, text, more = {}) => Object.assign(document.createElement(tag), { textContent: text, ...more })
 const PLAY = 'M5 2l13 8-13 8z', HOLD = 'M4 3h4v14H4zm8 0h4v14h-4z', PEOPLE = [...FOLK, 'coal'], NOTE = 'punxsutawney-visit'
 // a day to come by its name: a weekday while that is clear, then the date
 const later = (h, now) => { const days = (dayOf(h) - dayOf(now)) / 24; return days < 2 ? null : days < 7 ? weekday(h) : dayName(dayAt((dayOf(h) + 12) * 36e5)) }
 const weekday = (h) => new Date(h * 36e5).toLocaleDateString('en-US', { weekday: 'long', timeZone: 'UTC' })
-/** the address of a moment: which hour, weather and season somebody asks for; nothing at all means live */
-export function wanted(q, now) {
-  const date = q.get('date') ? fromKey(q.get('date')) : null, season = q.get('season'), fits = (a) => !season || seasonOn(a) === season, o = { sky: ['clear', 'falling', 'mist', 'storm'].includes(q.get('sky')) ? q.get('sky') : 'any', all: null }
-  let d = date ?? dayOf(now); if (date === null && !fits(d)) { const y = keyOf(now).slice(0, 4); d = fromKey(y + ({ summer: '-07-11', autumn: '-10-17', winter: '-12-19' }[season] ?? keyOf(now).slice(4))) }
-  if (q.has('at') || d !== dayOf(now)) o.all = d + (q.has('at') ? hours(q.get('at')) : hourOf(now)); return o
-}
 export function open({ q, clock, first, season, canvas, stage, regulars, cast, resize, draw, setSky, prepare, rest }) {
   const view = new View(), ears = listen(season), winter = season === 'winter', book = $('#daybook'), slider = $('#time'), tale = $('#tale'), calm = matchMedia('(prefers-reduced-motion: reduce)'); let sky = first.sky, stale = 0, turning = 0
   if (q.has('t')) clock.t = +q.get('t'); if (first.all !== null || sky !== 'any') clock.visit(first.all ?? clock.all, true); if (q.has('rate')) { clock.visit(clock.all, true); clock.rate = +q.get('rate') } if (calm.matches) clock.pause()
@@ -137,9 +131,10 @@ export function open({ q, clock, first, season, canvas, stage, regulars, cast, r
   const loop = (ms) => { requestAnimationFrame(loop); if (document.hidden || busy) return; const gone = ms - last; if (gone < 1000 / +(q.get('fps') ?? (view.settled ? pace.rungs[pace.at].fps : 30)) - 3 || !anew && !clock.running && view.settled && --stale < 0 && gone < 240) return
     const began = performance.now(); busy = true; try { picture(ms, gone) } finally { done(began).then((took) => { busy = false; if (took !== null && !fixed && !building && !(stage.line.length && took < 100) && pace.took(took)) anew = true }) } }
   // before the curtain opens: get everything ready, then try a few pictures, light ones first, to find out what this computer can do
-  let building = false /* while the graphics card is still making ready what may come by later, a late picture says nothing about the computer */
+  let building = 0 /* while the graphics card is still making ready what may come by later, a late picture says nothing about the computer */; const during = (work) => { building++; return work.finally(() => { building-- }) }
   const opening = async () => { await prepare(clock.t, view.seen, clock.all); await seen(); resize(view.box.w, view.box.h, { ...pace.rungs.at(-1), k: 90 / view.box.h }); await stage.rehearse(() => { const began = performance.now(); draw(clock.t, view.seen, clock.all, clock.rate); return done(began) })
     for (let found = fixed; !found;) { await seen(); size(); const took = []; while (took.length < 3 && !(took.at(-1) > 400 && took.length > 1)) { const began = performance.now(); draw(clock.t, view.seen, clock.all, clock.rate); took.push(await done(began)) } if (!took.includes(null)) found = pace.tried(Math.min(...took)) }
-    anew = true; requestAnimationFrame(loop); setTimeout(() => { building = true; rest().finally(() => { building = false }) }, 1500); setTimeout(() => lost(0), 180000) }
+    anew = true; requestAnimationFrame(loop); setTimeout(() => during(rest()), 1500); setTimeout(() => lost(0), 180000) }
   opening().catch((e) => { window.failed ??= String(e.stack ?? e); document.body.classList.add('failed'); throw e })
+  return { during, wake: () => { stale = Math.max(stale, 90) }, now: () => [clock.t, view.seen, clock.all] }
 }

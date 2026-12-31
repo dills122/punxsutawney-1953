@@ -4,10 +4,10 @@ const roll = dice('weather'), clamp = (v) => Math.max(0, Math.min(1, v)), ramp =
 // day: midnight in town, on the date the season's sun is taken from. own: files that differ from summer's, in data/<season>/
 const LIGHT = ['a', 'b', 's0', 's1', 's2', 's3', 's4', 's5'].map((k) => `light-${k}.bin`)
 export const SEASONS = {
-  spring: { name: 'Spring', wet: 'spring-wet-view', day: Date.UTC(2026, 3, 25, 4), crowd: .95, clothes: 'fresh', smoke: .4, own: [], borrow: { 'shade-v.bin': 'winter', 'shade-i.bin': 'winter' } },
+  spring: { name: 'Spring', wet: 'spring-wet-view', day: Date.UTC(2026, 3, 25, 4), crowd: .95, clothes: 'fresh', smoke: .4, own: [], borrow: { 'shapes.bin': 'winter' } },
   summer: { name: 'Summer', wet: 'summer-wet-view', day: Date.UTC(2026, 5, 20, 4), crowd: 1, clothes: 'light', smoke: .16, own: [] },
   autumn: { name: 'Autumn', wet: 'autumn-wet-view', day: Date.UTC(2026, 9, 17, 4), crowd: .95, clothes: 'mild', smoke: .62, own: [] },
-  winter: { name: 'Winter', day: Date.UTC(2026, 11, 28, 5), crowd: .78, clothes: 'warm', smoke: .95, own: [...LIGHT, 'shade-v.bin', 'shade-i.bin', 'place.json'] } }
+  winter: { name: 'Winter', day: Date.UTC(2026, 11, 28, 5), crowd: .78, clothes: 'warm', smoke: .95, own: [...LIGHT, 'shapes.bin', 'place.json'] } }
 /** where a season keeps one of the files that differ from season to season */
 export const fileOf = (time, f) => { const s = SEASONS[time], at = s.borrow?.[f] ?? (s.own.includes(f) ? time : null); return at ? `${at}/${f}` : f }
 /** one letter for a season */
