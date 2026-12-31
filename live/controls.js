@@ -8,6 +8,7 @@ import { listen } from './listen.js'
 import { FOLK } from './today.js'
 import { dayName } from './words.js'
 import { dayAt } from './book.js'
+import { ladder, Pace, SLIDES } from './pace.js'
 const $ = (s) => document.querySelector(s), el = (tag, text, more = {}) => Object.assign(document.createElement(tag), { textContent: text, ...more }), hours = (s) => { const [h, m = 0] = String(s).split(':').map(Number); return h + m / 60 }
 const PLAY = 'M5 2l13 8-13 8z', HOLD = 'M4 3h4v14H4zm8 0h4v14h-4z', PEOPLE = [...FOLK, 'coal'], NOTE = 'punxsutawney-visit'
 // a day to come by its name: a weekday while that is clear, then the date
@@ -19,7 +20,7 @@ export function wanted(q, now) {
   let d = date ?? dayOf(now); if (date === null && !fits(d)) { const y = keyOf(now).slice(0, 4); d = fromKey(y + ({ summer: '-07-11', autumn: '-10-17', winter: '-12-19' }[season] ?? keyOf(now).slice(4))) }
   if (q.has('at') || d !== dayOf(now)) o.all = d + (q.has('at') ? hours(q.get('at')) : hourOf(now)); return o
 }
-export function open({ q, clock, first, season, canvas, stage, regulars, cast, resize, draw, setSky, STEPS }) {
+export function open({ q, clock, first, season, canvas, stage, regulars, cast, resize, draw, setSky, prepare, rest }) {
   const view = new View(), ears = listen(season), winter = season === 'winter', book = $('#daybook'), slider = $('#time'), tale = $('#tale'), calm = matchMedia('(prefers-reduced-motion: reduce)'); let sky = first.sky, stale = 0, turning = 0
   if (q.has('t')) clock.t = +q.get('t'); if (first.all !== null || sky !== 'any') clock.visit(first.all ?? clock.all, true); if (q.has('rate')) { clock.visit(clock.all, true); clock.rate = +q.get('rate') } if (calm.matches) clock.pause()
 
@@ -115,14 +116,30 @@ export function open({ q, clock, first, season, canvas, stage, regulars, cast, r
   // --- the controls leave when nobody needs them, and come back with the first move
   let idle = 0; const reveal = () => { document.body.classList.remove('idle'); clearTimeout(idle); idle = setTimeout(() => { if (reading() || ears.open || document.querySelector('button:active,input:active') || document.activeElement?.matches('header :focus-visible,footer :focus-visible')) return reveal(); document.body.classList.add('idle') }, 3400) }
   for (const k of ['pointerdown', 'pointermove', 'pointerup', 'wheel', 'focusin']) addEventListener(k, reveal, { passive: true }); document.addEventListener('fullscreenchange', reveal)
-  // a phone may take the graphics chip away from a page in the background: start afresh once somebody looks again
-  canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); document.body.classList.add('away'); const again = () => { if (!document.hidden) location.reload() }; if (document.hidden) document.addEventListener('visibilitychange', again); else setTimeout(again, 1500) })
+  // a phone may take the graphics chip away from a page in the background: start afresh once somebody looks again. When it happens in plain sight the painting was too much for it, so the next try is a lighter one, and after a few there is no next
+  const LOST = 'punxsutawney-lost', losses = () => { try { return +(sessionStorage.getItem(LOST) ?? 0) } catch { return 0 } }, lost = (n) => { try { n ? sessionStorage.setItem(LOST, n) : sessionStorage.removeItem(LOST) } catch {} }
+  canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); document.body.classList.add('away'); const again = () => { if (!document.hidden) location.reload() }; if (document.hidden) return document.addEventListener('visibilitychange', again); const n = losses() + 1; lost(n); if (n < 4) return setTimeout(again, 1500 * n)
+    const say = $('#say'); say.firstChild.textContent = 'The graphics on this computer keep giving up on the painting.'; const films = $('a[href="films/"]')?.cloneNode(true); if (films) say.append(films); say.append(el('button', 'Try again', { onclick: () => { lost(0); location.reload() } })); window.failed = 'graphics lost'; document.body.classList.add('failed') })
 
-  // --- every picture. Quality eases off, one step at a time, if this computer cannot keep up
-  let step = q.has('fine') ? 0 : Math.max(0, Math.min(STEPS.length - 1, +(q.get('step') ?? (matchMedia('(pointer:coarse)').matches ? 1 : 0)))), last = 0, n = 0, spent = 0, slow = 0; const size = () => { const b = view.place(); Object.assign(canvas.style, { width: b.w + 'px', height: b.h + 'px', left: b.x + 'px', top: b.y + 'px' }); resize(b.w, b.h, step); lens() }
+  // --- every picture. pace.js says how fine it may be
+  const fixed = q.has('fine') || q.has('step'), rungs = () => ladder(view.box.w, view.box.h, devicePixelRatio), pace = new Pace(rungs(), Math.max(matchMedia('(pointer:coarse)').matches ? 1 : 0, 2 * losses())); if (fixed) pace.at = Math.min(pace.rungs.length - 1, +(q.get('step') ?? 0)); let last = 0, n = 0, spent = 0, busy = false, anew = false
+  const size = () => { const b = view.place(); Object.assign(canvas.style, { width: b.w + 'px', height: b.h + 'px', left: b.x + 'px', top: b.y + 'px' }); if (pace.rungs[0].box !== b.w + ' ' + b.h) { pace.moved(rungs()); pace.rungs[0].box = b.w + ' ' + b.h } resize(b.w, b.h, pace.rungs[pace.at]); lens() }
   addEventListener('resize', size); size(); if (PEOPLE.includes(q.get('who'))) meet(q.get('who')); else if (q.has('look')) aim(q.get('look').split(',').map(Number)); view.jump(); if (q.has('paper')) pick(+q.get('paper') || undefined); if (q.has('sound')) ears.turn(true); told(); reveal()
-  window.pace = () => ({ frames: n, ms: spent / n, step, size: [canvas.width, canvas.height] }); window.tuned = { clock, view, ears, get sky() { return sky }, get whom() { return whom }, get paper() { return paper }, live, go, pick }
-  const loop = (ms) => { requestAnimationFrame(loop); if (document.hidden) return; const gone = ms - last; if (gone < 1000 / +(q.get('fps') ?? 30) - 3 || !clock.running && view.settled && --stale < 0 && gone < 240) return; last = ms; n++; spent += Math.min(gone, 500); slow = gone < 400 && clock.running ? slow * .97 + (gone > 46 ? .03 : 0) : slow; if (n > 60 && slow > .5 && step < STEPS.length - 1 && !q.has('fine')) { step++; slow = 0; n = 1; spent = gone; size() }
+  window.pace = () => ({ frames: n, ms: spent / n, step: pace.at, of: pace.rungs.length, took: [...pace.last], size: [canvas.width, canvas.height] }); window.tuned = { clock, view, ears, get sky() { return sky }, get whom() { return whom }, get paper() { return paper }, live, go, pick }
+  // how long the graphics card needed for the picture begun at that time; nothing if the page was out of sight meanwhile
+  const gfx = canvas.getContext('webgl2'), done = (began) => new Promise((ok) => { const mark = gfx.fenceSync(gfx.SYNC_GPU_COMMANDS_COMPLETE, 0); let away = document.hidden; gfx.flush(); const look = () => { away ||= document.hidden; if (mark && !gfx.isContextLost() && gfx.getSyncParameter(mark, gfx.SYNC_STATUS) !== gfx.SIGNALED) return setTimeout(look, 3); gfx.deleteSync(mark); ok(away ? null : performance.now() - began) }; setTimeout(look) })
+  const seen = () => new Promise((ok) => { if (!document.hidden) return ok(); document.addEventListener('visibilitychange', function look() { if (!document.hidden) { document.removeEventListener('visibilitychange', look); ok() } }) })
+  // a computer that can only show a new picture now and then says so
+  const slides = () => { const weak = pace.rungs[pace.at].fps === SLIDES; if (weak === !$('#weak').hidden) return; $('#weak').hidden = !weak; const films = $('a[href="films/"]'); if (weak && films && !$('#weak a')) $('#weak').append(' ', films.cloneNode(true)) }
+  // the next picture is never begun before the graphics card is done with the last one, so that everything else on the computer gets its turn
+  const picture = (ms, gone) => { if (anew) { anew = false; size(); slides() } last = ms; n++; spent += Math.min(gone, 500)
     clock.step(); if (clock.mode === 'live' && seasonOn(clock.all) !== season && !document.body.classList.contains('away')) reopen({}); company(ms); const f = view.step(gone, whom ? 520 : 160), cars = draw(clock.t, f, clock.all, clock.rate); ears.tick(ms, () => ({ all: clock.all, t: clock.t, town: regulars.out(), view: { cx: f.x + f.w / 2, cy: f.y + f.h / 2, h: f.h, w: f.w }, cars: clock.running ? cars : [], moving: clock.running, people: cast.audience, D: stage.D, place: (p) => stage.whereabouts(p), quick: clock.rate > 20 })); show(); if (!window.ready) { window.ready = true; document.body.classList.add('ready') } }
-  requestAnimationFrame(loop)
+  const loop = (ms) => { requestAnimationFrame(loop); if (document.hidden || busy) return; const gone = ms - last; if (gone < 1000 / +(q.get('fps') ?? (view.settled ? pace.rungs[pace.at].fps : 30)) - 3 || !anew && !clock.running && view.settled && --stale < 0 && gone < 240) return
+    const began = performance.now(); busy = true; try { picture(ms, gone) } finally { done(began).then((took) => { busy = false; if (took !== null && !fixed && !building && !(stage.line.length && took < 100) && pace.took(took)) anew = true }) } }
+  // before the curtain opens: get everything ready, then try a few pictures, light ones first, to find out what this computer can do
+  let building = false /* while the graphics card is still making ready what may come by later, a late picture says nothing about the computer */
+  const opening = async () => { await prepare(clock.t, view.seen, clock.all); await seen(); resize(view.box.w, view.box.h, { ...pace.rungs.at(-1), k: 90 / view.box.h }); await stage.rehearse(() => { const began = performance.now(); draw(clock.t, view.seen, clock.all, clock.rate); return done(began) })
+    for (let found = fixed; !found;) { await seen(); size(); const took = []; while (took.length < 3 && !(took.at(-1) > 400 && took.length > 1)) { const began = performance.now(); draw(clock.t, view.seen, clock.all, clock.rate); took.push(await done(began)) } if (!took.includes(null)) found = pace.tried(Math.min(...took)) }
+    anew = true; requestAnimationFrame(loop); setTimeout(() => { building = true; rest().finally(() => { building = false }) }, 1500); setTimeout(() => lost(0), 180000) }
+  opening().catch((e) => { window.failed ??= String(e.stack ?? e); document.body.classList.add('failed'); throw e })
 }
