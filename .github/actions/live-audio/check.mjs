@@ -45,7 +45,7 @@ async function open(query, touch = false) {
     if (response.ok() && (!EXPECTED_REVISION || revision === EXPECTED_REVISION)) {
       accepted = true
       await page.waitForFunction(() => document.querySelector('#speaker:enabled') &&
-        (window.ready || document.body.classList.contains('ready') || performance.now() > 9000),
+        (window.ready || document.body.classList.contains('ready') || (performance.now() > 9000 && !document.querySelector('#load:not([hidden])'))),
         null, { timeout: 80000 })
       return page
     }
@@ -64,21 +64,42 @@ async function listen(page, label, floor, settle, attempts) {
   report.push('| ' + label + ' | ' + level + ' |')
 }
 
-async function click(page, selector) {
-  await page.mouse.move(41, 207)
-  await page.mouse.move(58, 208)
-  await page.locator(selector).click({ timeout: 12000 })
+// A slow first render can finish after the overlay has faded out. Retry
+// only missed gestures. Once the control receives a click, never toggle twice.
+async function click(page, selector, touch = false) {
+  const control = page.locator(selector)
+  await control.evaluate(el => {
+    window.liveControlClicked = false
+    el.addEventListener('click', () => { window.liveControlClicked = true }, { once: true, capture: true })
+  })
+  const deadline = Date.now() + 45000
+  do {
+    if (!touch) {
+      await page.mouse.move(41, 207)
+      await page.mouse.move(58, 208)
+    }
+    const point = await control.evaluate(el => {
+      const rect = el.getBoundingClientRect()
+      const x = rect.left + rect.width / 2, y = rect.top + rect.height / 2
+      if (!el.disabled && el.contains(document.elementFromPoint(x, y))) return { x, y }
+    })
+    if (point) {
+      if (touch) await page.touchscreen.tap(point.x, point.y)
+      else await page.mouse.click(point.x, point.y)
+    } else if (touch) {
+      await page.touchscreen.tap(160, 315)
+    }
+    await page.waitForTimeout(500)
+    if (await page.evaluate(() => window.liveControlClicked)) return
+  } while (Date.now() < deadline)
+  throw Error('Unable to reach ' + selector + ' through the overlay')
 }
 
 async function speaker(page, touch = false) {
   phase = 'Starting sound from the muted overlay'
   const button = page.locator('#speaker')
   assert.equal(await button.getAttribute('aria-pressed'), 'false', 'Page did not start muted')
-  if (touch) {
-    if (!await button.evaluate(el => getComputedStyle(el).pointerEvents !== 'none'))
-      await page.touchscreen.tap(160, 315)
-    await button.tap()
-  } else await click(page, '#speaker')
+  await click(page, '#speaker', touch)
   await page.waitForSelector('#speaker[aria-pressed="true"]', { timeout: 30000 })
 }
 
