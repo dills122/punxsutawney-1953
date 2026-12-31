@@ -1,0 +1,8 @@
+{
+  "name": "living-painting-audio-check",
+  "version": "0.1.0",
+  "private": true,
+  "dependencies": {
+    "playwright-core": "1.66.1"
+  }
+}

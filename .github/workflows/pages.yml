@@ -24,6 +24,8 @@ jobs:
       - run: cd live && node --test sound.test.mjs && node check.mjs walk && node check.mjs regulars && node check.mjs family
         env: { SEASON: '${{ matrix.season }}' }
   publish:
+    outputs:
+      page_url: ${{ steps.out.outputs.page_url }}
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     needs: check
     runs-on: ubuntu-24.04
@@ -33,8 +35,28 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - run: rsync -a --exclude '*.mjs' --exclude 'scenes*.json' --exclude '*.md' live/ site/ # .bin files stay: old browsers need them
+      - name: Mark the staged HTML with this revision
+        run: node .github/actions/live-audio/stamp.mjs site/index.html
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with: { path: site }
       - id: out
         uses: actions/deploy-pages@v4
+
+  live-audio:
+    name: Live music and sound effects
+    needs: publish
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: .github/actions/live-audio
+          sparse-checkout-cone-mode: false
+      - uses: ./.github/actions/live-audio
+        with:
+          page-url: ${{ needs.publish.outputs.page_url }}
+          profile: '{"day":"?date=2026-07-11&at=12.2&sky=clear","extra":"town","weather":"?date=2026-07-04&at=15.15&sky=storm","quiet":"after midnight"}'
