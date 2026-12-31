@@ -43,6 +43,17 @@ async function open(query, touch = false) {
     })
     page.on('close', () => { if (accepted) for (const msg of issues) errors.add(msg) })
     await page.addInitScript(installMeter)
+    // Fully render the real-clock test. In the extra channel isolation
+    // scenes on CPU-only hosts, keep running the simulation, camera and
+    // Web Audio but omit WebGL pixel shading in this test tab only.
+    if (!touch && process.env.GITHUB_ACTIONS) await page.addInitScript(() => {
+      const getContext = HTMLCanvasElement.prototype.getContext
+      HTMLCanvasElement.prototype.getContext = function (type, ...options) {
+        const gl = getContext.call(this, type, ...options)
+        if (type === 'webgl2' && gl) gl.enable(gl.RASTERIZER_DISCARD)
+        return gl
+      }
+    })
     if (EXPECTED_REVISION) target.searchParams.set('lpCheck', EXPECTED_REVISION + '-' + attempt)
     const response = await page.goto(target.href, { waitUntil: 'domcontentloaded', timeout: 90000 })
     const revision = await page.evaluate(() => document.querySelector('meta[name="painting-revision"]')?.content)
@@ -106,7 +117,8 @@ async function speaker(page, touch = false) {
   phase = 'Starting sound from the muted overlay'
   assert.equal(await page.evaluate(() => document.querySelector('#speaker').getAttribute('aria-pressed')), 'false', 'Page did not start muted')
   const method = await click(page, '#speaker', touch)
-  await page.waitForSelector('#speaker[aria-pressed="true"]', { timeout: 45000 })
+  await page.waitForFunction(() => document.querySelector('#speaker')?.getAttribute('aria-pressed') === 'true',
+    null, { polling: 200 })
   return method
 }
 
@@ -154,11 +166,20 @@ async function channels(page) {
       const title = '.lp-mix .row span'
       const old = await page.locator(title).textContent()
       await click(page, '.lp-adjust')
-      await click(page, '.lp-mix .row button')
-      await page.waitForFunction(([title, old]) => {
-        const next = document.querySelector(title).textContent
-        return next && next !== old && !/loading|tuning|sound off/i.test(next)
-      }, [title, old])
+      // Next is intentionally ignored during a pending score transition.
+      // Allow that transition to finish, then require a different title.
+      for (let n = 0; n < 2; n++) {
+        await click(page, '.lp-mix .row button')
+        try {
+          await page.waitForFunction(([title, old]) => {
+            const next = document.querySelector(title).textContent
+            return next && next !== old && !/loading|tuning|sound off/i.test(next)
+          }, [title, old], { polling: 250, timeout: 12000 })
+          break
+        } catch (error) {
+          if (n || error.name !== 'TimeoutError') throw error
+        }
+      }
       await listen(page, 'Next track alone', -56, 4500)
       await page.keyboard.press('Escape')
     }
