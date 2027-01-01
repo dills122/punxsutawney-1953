@@ -104,10 +104,9 @@ void main(){vec4 s=vec4(even(),texture(uScene,v).a);vec3 c=s.rgb+.10*(.55*B(4.)+
   async rehearse(picture) { const { gl } = this, render = gl.render, met = new Set(); let some = 3, left, more = true
     gl.render = (m, c) => { const its = gl.properties.get(m.material).currentProgram; if (!met.has(its)) { if (left < 1) { more = true; return } left--; met.add(its) } render.call(gl, m, c) }
     try { while (more) { more = false; left = some; const ms = await picture(); some = ms < 60 ? some * 3 : ms > 250 ? 1 : some } } finally { gl.render = render; this.shader.key = null; if (this.sign) this.sign.key = '' } }
-  /** what ready() is going to ask for, so that it can be on its way before there is a stage. name: of the view, such as winter-view */
-  static files = (name) => ['color-dark.png', 'color-day.png', ...[0, 1, 2, 3, 4, 5].map((k) => `${name}/s${k}.webp`), ...[...'kslwdn'].map((k) => `${name}/1-0-0${k}.webp`)]
   /** The big drawing programs have nothing to do with what is still on its way. The graphics card can begin with them right now */
   ahead() { if (this.instant) return; const P = this.painter(); for (const m of [this.example = this.piece([], [1, 0, 0]), this.toScene, this.toHot, this.develop, this.markMesh, ...Object.values(P), ...P.layers.map((L) => L.m)]) if (m?.isMesh) this.ok(m, true) }
+  // what this asks for is listed in needs.js, so that it can be on its way before there is a stage
   async ready() {
     const tex = async (f, near, raw) => { const t = new T.Texture(await createImageBitmap(new Blob([await this.file(f)]), { imageOrientation: 'flipY', premultiplyAlpha: 'none', colorSpaceConversion: 'none' })); t.flipY = false; t.needsUpdate = true; t.colorSpace = T.NoColorSpace; t.generateMipmaps = false; t.minFilter = t.magFilter = near ? T.NearestFilter : T.LinearFilter; t.onUpdate = () => { t.image.close?.(); t.onUpdate = null } /* the graphics card has its own copy now */; if (raw) t.wrapS = t.wrapT = T.ClampToEdgeWrapping; return t }; this.tex = tex
     const whole = this.want(1, 0, 0); whole.catch(() => {})
@@ -202,6 +201,8 @@ void main(){vec2 w=vec2(v.x*${WALL.long.toFixed(3)},${WALL.low.toFixed(3)}+v.y*$
         fragmentShader: `precision highp float;in vec2 q;flat in vec2 k;uniform sampler2D uZ;uniform vec4 uPale;out vec4 o;void main(){float d=length(q);if(d>1.||texelFetch(uZ,ivec2(gl_FragCoord.xy),0).r<k.x-.6)discard;o=vec4(uPale.rgb,smoothstep(.45,.8,d)*(1.-smoothstep(.85,1.,d))*k.y*min(1.,uPale.a*1.5));}` })); this.drops.frustumCulled = this.rings.frustumCulled = false; this.falls_ = [N, M] }
     const { drops, rings, falls_ } = this, u = drops.material.uniforms, { rain, dark } = this.D; u.uTall.value = this.h; u.uPale.value.set(...[.86, .89, .93].map((v, c) => v + ([.74, .74, .8][c] - v) * dark), .34 - .06 * dark); drops.geometry.instanceCount = Math.round(falls_[0] * rain); rings.geometry.instanceCount = Math.round(falls_[1] * rain); if (![drops, rings].map((m) => this.ok(m)).every(Boolean)) return; this.gl.autoClear = false; this.gl.setRenderTarget(null); this.gl.render(drops, nobody); this.gl.render(rings, nobody)
   }
+  /** whether a place is in the view, or this close to it (in heights of the view) */
+  sees(p, by = 0) { const { view: v, P } = this, m = by * v.h; if (p.reduce((sum, c, i) => sum + P.turn[i][2] * (c - P.eye[i]), 0) >= 0) return false; const [x, y] = this.whereabouts(p); return x > v.x - m && x < v.x + v.w + m && y > v.y - m && y < v.y + v.h + m }
   /** where in the picture a place in the park is: x, y from the bottom left, in heights of the whole picture */
   whereabouts(p) { const { P } = this, d = p.map((v, i) => v - P.eye[i]), c = [0, 1, 2].map((k) => P.turn[0][k] * d[0] + P.turn[1][k] * d[1] + P.turn[2][k] * d[2]); return [(c[0] / -c[2] / P.tan * .5 + .5) * ASPECT, (c[1] / -c[2] / P.tan * ASPECT - 2 * P.shift * ASPECT + 1) * .5] }
   look(view) { this.view = view; const { V, near: n, farther: f, P } = this, sx = ASPECT / view.w, sy = 1 / view.h, k = 1 / P.tan

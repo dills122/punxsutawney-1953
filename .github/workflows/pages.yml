@@ -21,7 +21,7 @@ jobs:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
         with: { node-version: 22 }
-      - run: cd live && node --test sound.test.mjs pace.test.mjs slow.test.mjs first.test.mjs shapes.test.mjs && node check.mjs walk && node check.mjs regulars && node check.mjs family
+      - run: cd live && node --test sound.test.mjs pace.test.mjs slow.test.mjs first.test.mjs && node check.mjs walk && node check.mjs regulars && node check.mjs family
         env: { SEASON: '${{ matrix.season }}' }
   publish:
     outputs:

@@ -14,9 +14,9 @@ const PLAY = 'M5 2l13 8-13 8z', HOLD = 'M4 3h4v14H4zm8 0h4v14h-4z', PEOPLE = [..
 // a day to come by its name: a weekday while that is clear, then the date
 const later = (h, now) => { const days = (dayOf(h) - dayOf(now)) / 24; return days < 2 ? null : days < 7 ? weekday(h) : dayName(dayAt((dayOf(h) + 12) * 36e5)) }
 const weekday = (h) => new Date(h * 36e5).toLocaleDateString('en-US', { weekday: 'long', timeZone: 'UTC' })
-export function open({ q, clock, first, season, canvas, stage, regulars, cast, resize, draw, setSky, prepare, rest }) {
+export function open({ q, clock, first, season, canvas, stage, regulars, cast, resize, draw, setSky, prepare, rest, opening }) {
   const view = new View(), ears = listen(season), winter = season === 'winter', book = $('#daybook'), slider = $('#time'), tale = $('#tale'), calm = matchMedia('(prefers-reduced-motion: reduce)'); let sky = first.sky, stale = 0, turning = 0
-  if (q.has('t')) clock.t = +q.get('t'); if (first.all !== null || sky !== 'any') clock.visit(first.all ?? clock.all, true); if (q.has('rate')) { clock.visit(clock.all, true); clock.rate = +q.get('rate') } if (calm.matches) clock.pause()
+  if (q.has('t')) clock.t = +q.get('t'); if (q.has('rate')) { clock.visit(clock.all, true); clock.rate = +q.get('rate') } if (calm.matches) clock.pause()
 
   // --- going to another moment. A small step just happens; a jump fades out and in; another season is another picture, so the page opens again in it
   const fade = (go) => { document.body.classList.add('away'); clearTimeout(turning); turning = setTimeout(() => { go(); stale = 1e9; turning = setTimeout(() => document.body.classList.remove('away'), 260) }, 620) }
@@ -113,7 +113,7 @@ export function open({ q, clock, first, season, canvas, stage, regulars, cast, r
   // a phone may take the graphics chip away from a page in the background: start afresh once somebody looks again. When it happens in plain sight the painting was too much for it, so the next try is a lighter one, and after a few there is no next
   const LOST = 'punxsutawney-lost', losses = () => { try { return +(sessionStorage.getItem(LOST) ?? 0) } catch { return 0 } }, lost = (n) => { try { n ? sessionStorage.setItem(LOST, n) : sessionStorage.removeItem(LOST) } catch {} }
   canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); document.body.classList.add('away'); const again = () => { if (document.hidden) return document.addEventListener('visibilitychange', again, { once: true }); location.reload() }; if (document.hidden) return again(); const n = losses() + 1; lost(n); if (n < 4) return setTimeout(again, 1500 * n)
-    const say = $('#say'); say.firstChild.textContent = 'The graphics on this computer keep giving up on the painting.'; const films = $('a[href="films/"]')?.cloneNode(true); if (films) say.append(films); say.append(el('button', 'Try again', { onclick: () => { lost(0); location.reload() } })); window.failed = 'graphics lost'; document.body.classList.add('failed') })
+lost(0); window.failed = 'graphics lost'; opening.hold('The graphics on this computer keep giving up on the painting.', ...[$('a[href="films/"]')?.cloneNode(true)].filter(Boolean)) })
 
   // --- every picture. pace.js says how fine it may be
   const fixed = q.has('fine') || q.has('step'), rungs = () => ladder(view.box.w, view.box.h, devicePixelRatio), pace = new Pace(rungs(), Math.max(matchMedia('(pointer:coarse)').matches ? 1 : 0, 2 * losses())); if (fixed) pace.at = Math.min(pace.rungs.length - 1, +(q.get('step') ?? 0)); let last = 0, n = 0, spent = 0, busy = false, anew = false
@@ -127,14 +127,14 @@ export function open({ q, clock, first, season, canvas, stage, regulars, cast, r
   const slides = () => { const weak = pace.rungs[pace.at].fps === SLIDES; if (weak === !$('#weak').hidden) return; $('#weak').hidden = !weak; const films = $('a[href="films/"]'); if (weak && films && !$('#weak a')) $('#weak').append(' ', films.cloneNode(true)) }
   // the next picture is never begun before the graphics card is done with the last one, so that everything else on the computer gets its turn
   const picture = (ms, gone) => { if (anew) { anew = false; size(); slides() } last = ms; n++; spent += Math.min(gone, 500)
-    clock.step(); if (clock.mode === 'live' && seasonOn(clock.all) !== season && !document.body.classList.contains('away')) reopen({}); company(ms); const f = view.step(gone, whom ? 520 : 160), cars = draw(clock.t, f, clock.all, clock.rate); ears.tick(ms, () => ({ all: clock.all, t: clock.t, town: regulars.out(), view: { cx: f.x + f.w / 2, cy: f.y + f.h / 2, h: f.h, w: f.w }, cars: clock.running ? cars : [], moving: clock.running, people: cast.audience, D: stage.D, place: (p) => stage.whereabouts(p), quick: clock.rate > 20 })); show(); if (!window.ready) { window.ready = true; document.body.classList.add('ready') } }
+    clock.step(); if (clock.mode === 'live' && seasonOn(clock.all) !== season && !document.body.classList.contains('away')) reopen({}); company(ms); const f = view.step(gone, whom ? 520 : 160), cars = draw(clock.t, f, clock.all, clock.rate); ears.tick(ms, () => ({ all: clock.all, t: clock.t, town: regulars.out(), view: { cx: f.x + f.w / 2, cy: f.y + f.h / 2, h: f.h, w: f.w }, cars: clock.running ? cars : [], moving: clock.running, people: cast.audience, D: stage.D, place: (p) => stage.whereabouts(p), quick: clock.rate > 20 })); show(); if (!window.ready) { window.ready = true; opening.living() } }
   const loop = (ms) => { requestAnimationFrame(loop); if (document.hidden || busy) return; const gone = ms - last; if (gone < 1000 / +(q.get('fps') ?? (view.settled ? pace.rungs[pace.at].fps : 30)) - 3 || !anew && !clock.running && view.settled && --stale < 0 && gone < 240) return
     const began = performance.now(); busy = true; try { picture(ms, gone) } finally { done(began).then((took) => { busy = false; if (took !== null && !fixed && !building && !(stage.line.length && took < 100) && pace.took(took)) anew = true }) } }
   // before the curtain opens: get everything ready, then try a few pictures, light ones first, to find out what this computer can do
   let building = 0 /* while the graphics card is still making ready what may come by later, a late picture says nothing about the computer */; const during = (work) => { building++; return work.finally(() => { building-- }) }
-  const opening = async () => { await prepare(clock.t, view.seen, clock.all); await seen(); resize(view.box.w, view.box.h, { ...pace.rungs.at(-1), k: 90 / view.box.h }); await stage.rehearse(() => { const began = performance.now(); draw(clock.t, view.seen, clock.all, clock.rate); return done(began) })
+  const begin = async () => { await prepare(clock.t, view.seen, clock.all); await seen(); resize(view.box.w, view.box.h, { ...pace.rungs.at(-1), k: 90 / view.box.h }); await stage.rehearse(() => { const began = performance.now(); draw(clock.t, view.seen, clock.all, clock.rate); return done(began) })
     for (let found = fixed; !found;) { await seen(); size(); const took = []; while (took.length < 3 && !(took.at(-1) > 400 && took.length > 1)) { const began = performance.now(); draw(clock.t, view.seen, clock.all, clock.rate); took.push(await done(began)) } if (!took.includes(null)) found = pace.tried(Math.min(...took)) }
     anew = true; requestAnimationFrame(loop); setTimeout(() => during(rest()), 1500); setTimeout(() => lost(0), 180000) }
-  opening().catch((e) => { window.failed ??= String(e.stack ?? e); document.body.classList.add('failed'); throw e })
+  begin().catch((e) => { window.failed ??= String(e.stack ?? e); opening.hold(); throw e })
   return { during, wake: () => { stale = Math.max(stale, 90) }, now: () => [clock.t, view.seen, clock.all] }
 }

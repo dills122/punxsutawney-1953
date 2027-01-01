@@ -1,0 +1,17 @@
+{
+  "component": "opening",
+  "version": "0.1.0-preview.1",
+  "commit": "20a7190842674a1335a491c884344756b4ca44f8",
+  "files": {
+    "page/opening/opening.js": "fea7a1c5d79856c15fa98f8b04b680f02bb7f633e430fe1b48e8c7bfcdd82900",
+    "page/opening/painter.js": "d5e521673b112bdeec7aa2ebbd823aa735bce0e54ea769c18510fdda9f408714",
+    "page/opening/brush.js": "bc916e4d987948bc88fb1578151a2007abe68f4c20f7776610100cbf63b13d56",
+    "page/opening/files.js": "88f650797895178c2ee27ef07547533edbd3838da098dadd71247afa64b2e96a",
+    "page/opening/shapes.js": "f560cd51b6eda3268f0fe0098f5222f4c4b71babc53af4c554cd39457a94917f",
+    "page/opening/hours.js": "db022f564f6372325f41328bb8b04180eae74fb271c8e1fa0a720e146b831552",
+    "page/opening/opening.css": "d770235ceb6a588e40b693d976928974d1a9928e2883d69d88de11131acd71af",
+    "page/opening/prepare.mjs": "6f77208b64181dccfd29036d4d193f5f952321dc33d4644f56cc8fb991bc6805",
+    "page/opening/try.mjs": "e9fd414a12e6939273c099f9fd6d8dabebae72c408e1d71b3dd5d020748a9f57",
+    "page/opening/browser.mjs": "afac862f5f6963d657059aac87f5ca4fea5ce12eacdd73767480b0fb4ba966c7"
+  }
+}

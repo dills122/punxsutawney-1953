@@ -31,7 +31,6 @@ button:hover,a:hover,button[aria-pressed=true]{color:var(--gold)}
 .icon{min-width:37px;border-radius:50%}.icon:hover{background:#ffffff0e}
 canvas{cursor:grab;touch-action:none}canvas.someone{cursor:pointer}
 canvas:active{cursor:grabbing}
-#wait{position:absolute;z-index:1;inset:46% 8% auto;margin:0;text-align:center;font:22px Gallery,Georgia,serif;text-shadow:0 1px 8px #000,0 0 2px #000;opacity:0;animation:come 1s 1s forwards}.ready #wait,.failed #wait{display:none}
 #weak{position:absolute;z-index:1;inset:auto 16px calc(var(--inset) + 108px);margin:0;text-align:center;font:15px/1.4 Gallery,Georgia,serif;color:#fff3dd;text-shadow:0 1px 6px #060b0e,0 0 2px #060b0e}#weak a{color:inherit}
 #viewpoint,small,a{color:var(--muted);font-size:12px;text-underline-offset:3px}
 
@@ -59,27 +58,88 @@ select{cursor:pointer}
 html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none}
 main{height:100vh;height:100dvh;position:relative;isolation:isolate;
   --edge:clamp(18px,2.5vw,46px);--inset:clamp(12px,2.3vh,28px)}
-canvas{display:block;position:absolute;width:100%;height:100%;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;opacity:0;transition:opacity 1.6s}
-.ready canvas{opacity:1}.ready.away canvas{opacity:0;transition-duration:.6s}.ready :is(#first,#still.here){animation:gone .1s 1.8s both}
-#veil{pointer-events:none;opacity:0;transition:none;animation:gone 1.4s ease-in-out}
-#still{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s;pointer-events:none;user-select:none;-webkit-user-select:none}#still.here{opacity:1}#still.here~#wait:not(.slow){display:none}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
-/* a glimpse of the picture while it is on its way */
-#first{position:absolute;inset:0;background:center/cover;filter:blur(1.2vmax);scale:1.08;opacity:0;animation:come .5s forwards}@keyframes come{to{opacity:1}}@keyframes gone{from{opacity:1}to{opacity:0}}main{overflow:hidden;overflow:clip}
+canvas{display:block;position:absolute;width:100%;height:100%;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+body.away .po-living{opacity:0;transition-duration:.6s}
+@media(prefers-reduced-motion:reduce){*:not(.po-picture,.po-living){transition:none!important}}
+main{overflow:hidden;overflow:clip}
 /* what somebody is up to, while you keep them company */
 #tale{position:absolute;z-index:1;inset:auto 16px calc(var(--inset) + 64px);margin:0;text-align:center;text-wrap:balance;font:21px/1.25 Gallery,Georgia,serif;color:#fff3dd;text-shadow:0 1px 6px #060b0e,0 0 2px #060b0e,0 1px 18px #060b0e;opacity:0;transition:opacity .8s;pointer-events:none}
 #tale.fresh,body:not(.idle) #tale{opacity:1}#tale button{pointer-events:auto;margin-left:.5em;min-height:32px;padding:0 13px;border-radius:20px;border:1px solid #ffffff38;background:#101619b8;font:13px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;text-shadow:none;vertical-align:middle}.away #tale{opacity:0!important}#tale small{display:block;margin-top:3px;font-size:15px;opacity:.85}
-#say{position:fixed;z-index:3;inset:0;display:none;place-content:center;gap:1em;padding:2em;text-align:center;background:#101416d0;font:20px/1.4 Gallery,Georgia,serif}.failed #say{display:grid}#say button{justify-self:center;padding:0 18px;border-radius:20px;border:1px solid #ffffff38;font-size:14px}
+[data-opening=still] :is(#tale,#weak){display:none}
 @media(max-width:800px){#tale{bottom:calc(var(--inset) + 112px);font-size:19px}}
 @media(pointer:coarse){#folk button,#moments button{min-height:44px}}
 .row{display:flex;align-items:center;justify-content:space-between}
 @media(max-width:640px){dialog{padding:17px}}
 </style>
 <link rel="stylesheet" href="kit/page/overlay/controls.css">
+<link rel="stylesheet" href="kit/page/opening/opening.css">
 <script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
-<!-- every script the picture needs, asked for at once instead of one after the other (first.test.mjs knows if one is missing) -->
-<link rel="modulepreload" href="start.js"><link rel="modulepreload" href="clock.js"><link rel="modulepreload" href="day.js"><link rel="modulepreload" href="season.js"><link rel="modulepreload" href="people.js"><link rel="modulepreload" href="wish.js"><link rel="modulepreload" href="glimpse.js"><link rel="modulepreload" href="main.js"><link rel="modulepreload" href="vendor/three.module.js"><link rel="modulepreload" href="vendor/three.core.js"><link rel="modulepreload" href="stage.js"><link rel="modulepreload" href="paint.js"><link rel="modulepreload" href="kit.js"><link rel="modulepreload" href="shade.js"><link rel="modulepreload" href="street.js"><link rel="modulepreload" href="wall.js"><link rel="modulepreload" href="book.js"><link rel="modulepreload" href="vendor/ordinary-hours.js"><link rel="modulepreload" href="family.js"><link rel="modulepreload" href="glow.js"><link rel="modulepreload" href="figures.js"><link rel="modulepreload" href="folk.js"><link rel="modulepreload" href="manner.js"><link rel="modulepreload" href="spots.js"><link rel="modulepreload" href="cast.js"><link rel="modulepreload" href="traffic.js"><link rel="modulepreload" href="hours.js"><link rel="modulepreload" href="today.js"><link rel="modulepreload" href="painters.js"><link rel="modulepreload" href="regulars.js"><link rel="modulepreload" href="looks.js"><link rel="modulepreload" href="callers.js"><link rel="modulepreload" href="words.js"><link rel="modulepreload" href="bench.js"><link rel="modulepreload" href="hog.js"><link rel="modulepreload" href="signs.js"><link rel="modulepreload" href="cloth.js"><link rel="modulepreload" href="extras.js"><link rel="modulepreload" href="newyear.js"><link rel="modulepreload" href="gather.js"><link rel="modulepreload" href="shelter.js"><link rel="modulepreload" href="watchers.js"><link rel="modulepreload" href="days.js"><link rel="modulepreload" href="storm.js"><link rel="modulepreload" href="banners.js"><link rel="modulepreload" href="fireworks.js"><link rel="modulepreload" href="breath.js"><link rel="modulepreload" href="parking.js"><link rel="modulepreload" href="smoke.js"><link rel="modulepreload" href="view.js"><link rel="modulepreload" href="controls.js"><link rel="modulepreload" href="daybook.js"><link rel="modulepreload" href="listen.js"><link rel="modulepreload" href="pace.js"><link rel="modulepreload" href="shapes.js"><link rel="modulepreload" href="veil.js">
-<body>
+<!-- opening: preload. Every script the painting needs, asked for at once instead of one after the other; kit/page/opening/prepare.mjs writes these lines -->
+<link rel="modulepreload" href="start.js">
+<link rel="modulepreload" href="clock.js">
+<link rel="modulepreload" href="day.js">
+<link rel="modulepreload" href="season.js">
+<link rel="modulepreload" href="people.js">
+<link rel="modulepreload" href="wish.js">
+<link rel="modulepreload" href="glimpse.js">
+<link rel="modulepreload" href="kit/page/opening/hours.js">
+<link rel="modulepreload" href="needs.js">
+<link rel="modulepreload" href="kit/page/opening/files.js">
+<link rel="modulepreload" href="kit/page/opening/opening.js">
+<link rel="modulepreload" href="kit/page/opening/painter.js">
+<link rel="modulepreload" href="kit/page/opening/brush.js">
+<link rel="modulepreload" href="data/files.js">
+<link rel="modulepreload" href="main.js" fetchpriority="low">
+<link rel="modulepreload" href="vendor/three.module.js" fetchpriority="low">
+<link rel="modulepreload" href="vendor/three.core.js" fetchpriority="low">
+<link rel="modulepreload" href="stage.js" fetchpriority="low">
+<link rel="modulepreload" href="paint.js" fetchpriority="low">
+<link rel="modulepreload" href="kit.js" fetchpriority="low">
+<link rel="modulepreload" href="shade.js" fetchpriority="low">
+<link rel="modulepreload" href="street.js" fetchpriority="low">
+<link rel="modulepreload" href="wall.js" fetchpriority="low">
+<link rel="modulepreload" href="book.js" fetchpriority="low">
+<link rel="modulepreload" href="vendor/ordinary-hours.js" fetchpriority="low">
+<link rel="modulepreload" href="family.js" fetchpriority="low">
+<link rel="modulepreload" href="glow.js" fetchpriority="low">
+<link rel="modulepreload" href="figures.js" fetchpriority="low">
+<link rel="modulepreload" href="folk.js" fetchpriority="low">
+<link rel="modulepreload" href="manner.js" fetchpriority="low">
+<link rel="modulepreload" href="spots.js" fetchpriority="low">
+<link rel="modulepreload" href="cast.js" fetchpriority="low">
+<link rel="modulepreload" href="traffic.js" fetchpriority="low">
+<link rel="modulepreload" href="hours.js" fetchpriority="low">
+<link rel="modulepreload" href="today.js" fetchpriority="low">
+<link rel="modulepreload" href="painters.js" fetchpriority="low">
+<link rel="modulepreload" href="regulars.js" fetchpriority="low">
+<link rel="modulepreload" href="looks.js" fetchpriority="low">
+<link rel="modulepreload" href="callers.js" fetchpriority="low">
+<link rel="modulepreload" href="words.js" fetchpriority="low">
+<link rel="modulepreload" href="bench.js" fetchpriority="low">
+<link rel="modulepreload" href="hog.js" fetchpriority="low">
+<link rel="modulepreload" href="signs.js" fetchpriority="low">
+<link rel="modulepreload" href="cloth.js" fetchpriority="low">
+<link rel="modulepreload" href="extras.js" fetchpriority="low">
+<link rel="modulepreload" href="newyear.js" fetchpriority="low">
+<link rel="modulepreload" href="gather.js" fetchpriority="low">
+<link rel="modulepreload" href="shelter.js" fetchpriority="low">
+<link rel="modulepreload" href="watchers.js" fetchpriority="low">
+<link rel="modulepreload" href="days.js" fetchpriority="low">
+<link rel="modulepreload" href="storm.js" fetchpriority="low">
+<link rel="modulepreload" href="banners.js" fetchpriority="low">
+<link rel="modulepreload" href="fireworks.js" fetchpriority="low">
+<link rel="modulepreload" href="breath.js" fetchpriority="low">
+<link rel="modulepreload" href="parking.js" fetchpriority="low">
+<link rel="modulepreload" href="smoke.js" fetchpriority="low">
+<link rel="modulepreload" href="view.js" fetchpriority="low">
+<link rel="modulepreload" href="controls.js" fetchpriority="low">
+<link rel="modulepreload" href="daybook.js" fetchpriority="low">
+<link rel="modulepreload" href="listen.js" fetchpriority="low">
+<link rel="modulepreload" href="noises.js" fetchpriority="low">
+<link rel="modulepreload" href="pace.js" fetchpriority="low">
+<link rel="modulepreload" href="kit/page/opening/shapes.js" fetchpriority="low">
+<!-- /opening -->
+<body data-opening="painting">
 <main>
 <template id="paintingMark">
 <svg viewBox="0 0 32 40" aria-hidden="true"><path d="M2 31q14 6 28 0M8 32V9q8-3 16 0v23M8 25q8 3 16 0M8 28q8 3 16 0M8 9q8 3 16 0"/></svg>
@@ -87,11 +147,8 @@ canvas{display:block;position:absolute;width:100%;height:100%;user-select:none;-
 <template id="paintingTools">
 <button id="paper" aria-label="The Lantern, the weekly paper" aria-haspopup="dialog" title="Read the weekly paper (P)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h13v14a2 2 0 0 0 2 2H6a2 2 0 0 1-2-2zM17 9h4v9a2 2 0 0 1-2 2M7 8h7M7 12h3m-3 4h3m3-4h1v4h-1z"/></svg><span>Paper</span></button>
 </template>
-<div id="first"></div>
-<img id="still" alt="" fetchpriority="high">
 <script type="module" src="start.js"></script>
 <canvas tabindex="0" aria-label="Downtown Punxsutawney in 1953, painted, from an upstairs window at Mahoning and Findley Streets, looking up Findley toward the hills" aria-description="Drag or use the arrow keys to look around. Scroll, pinch or press plus and minus to lean in."></canvas>
-<p id="wait" role="status">Opening the window…</p>
 <p id="tale" aria-live="polite"></p>
 <p id="weak" role="status" hidden>This computer can only show a new picture every few seconds.</p>
 <script src="kit/page/overlay/controls.js"></script>
@@ -132,16 +189,14 @@ document.querySelector('.brand span').append(' ', paintedYear)
 <div id="moments" role="group" aria-label="Visit a moment"></div>
 <div id="viewpoint"><p>Downtown Punxsutawney, Pennsylvania, as it was around 1953, from an upstairs window at Mahoning and Findley. Live follows the town’s clock and calendar, and everybody who tunes in sees the same moment. Anything you pick here is a visit; Live brings you back.</p>
 <p>The buildings follow old photographs of the corner; what no photograph showed is a guess. Eddie, Ray, Duke, Dot and everybody else are made up; they have been going about their days since New Year’s 1953, and the town remembers. Four times a year Al and Pete paint a new ad on the wall over the men’s wear shop; those ads are made up too. So is the weather: it follows the time of year, not today’s forecast. The portraits on the lamp posts and the Groundhog Festival came to town long after 1953; they hang here anyway, and the veterans on them are made up. Click on somebody you know to keep them company.</p>
-<p><a href="films/">Watch the films</a>, or see <a href="https://github.com/dills122/punxsutawney-1953" target="_blank" rel="noopener">how it is made</a></p>
 <p>The Lantern comes out every Thursday, from Eddie on Murphy’s corner. It is a made-up paper, but it prints only what happened down on the street that week, and every story takes you to the moment it happened.</p>
 <p>Scroll, pinch or press + and − to lean in, drag or use the arrow keys to look around, 0 to step back. Space to pause · L for live · D for day · N for night · F to fit · P for the paper · M for sound</p>
 <p>Open the arrow beside the speaker to visit a town moment, adjust the radio and street, or compare Follow zoom with Fixed window.</p>
 <p>Town bells, birds, train and other sounds are made here. Recorded effects by Joseph Sardin and four instrumentals by HoliznaCC0 are CC0. <a href="sounds/Sources.json" target="_blank" rel="noopener">Recording credits</a>. Warm Stone and After Eleven were made with OpenAI Sound for <a href="https://dills122.github.io/capitol-park/" target="_blank" rel="noopener">another painting</a>.</p>
 <p>Brushwork from <a href="https://github.com/dills122/open-all-night" target="_blank" rel="noopener">Open All Night</a> · days kept by <a href="https://github.com/dills122/ordinary-hours" target="_blank" rel="noopener">Ordinary Hours</a> · modelled and lit in Blender · painted live with three.js</p>
+<p><a href="films/">Watch the films</a>, or see <a href="https://github.com/dills122/punxsutawney-1953" target="_blank" rel="noopener">how it is made</a></p>
 <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>, ODbL</div>
 </dialog>
-<div id="say"><span>This picture needs a browser with WebGL 2.</span></div>
-<script type="module">const slow = setTimeout(() => { Object.assign(document.querySelector("#wait"), { className: "slow", textContent: "Still on its way. The first visit takes about 16 MB." }) }, 12000)
-import("./main.js").catch((e) => { window.failed ??= String(e.stack ?? e); document.body.classList.add("failed"); if (document.createElement("canvas").getContext("webgl2")) { const say = document.querySelector("#say"), again = document.createElement("button"); say.firstChild.textContent = "The picture did not arrive in one piece."; again.textContent = "Try again"; again.onclick = () => location.reload(); say.append(again) } }).finally(() => clearTimeout(slow))</script>
+<script type="module">import('./main.js').catch((e) => { window.failed ??= String(e.stack ?? e); return import('./start.js').then(({ opening }) => opening?.hold()) })</script>
 </body>
 </html>
