@@ -1,5 +1,6 @@
 // How the people you get to know look at any moment. book.js remembers, today.js says who is where; this turns "at the crate since 3:30" into where everybody stands, down to the dog.
 // Everything follows from the clock, so any moment can be drawn on its own.
+import { tell } from './puss.js'
 import { Book, dayAt, EPOCH } from './book.js'
 import { today, placeOf, boyOf, NAMES, TRADE } from './today.js'
 import { person, dog, lin } from './figures.js'
@@ -51,7 +52,7 @@ export class Regulars {
   /** the walks of theirs that go over a street about then. t: the walking clock, all: the town's hour */
   crossing(street, t, all) { const ms = Math.round((all < 1000 ? STILL + all : all) * HOUR); return this.between(ms - 1.5 * HOUR, ms + 8e3).filter((L) => L.end > ms - 3e3 && L.step.includes('>') && this.ways[L.step].cross.some((c) => c.name === street)).map((L) => this.#trip(L, t + (L.start - ms) / 1000)) }
   /** in a few words: who that is, what they are up to, and if they are out of sight, when to look again (ms). more: what the town remembers of them */
-  tell(who, all) { const { now, ms, n, B } = this.read(all), hour = (ms % DAY) / HOUR, L = now[who], step = L?.step ?? '', back = () => { const e = this.next(who, all); return e && { back: e.start + 1000 * this.lead(e) } }, wet = this.#rain(ms) > .08
+  tell(who, all) { if (who === 'cat') return tell(this.cat, all); const { now, ms, n, B } = this.read(all), hour = (ms % DAY) / HOUR, L = now[who], step = L?.step ?? '', back = () => { const e = this.next(who, all); return e && { back: e.start + 1000 * this.lead(e) } }, wet = this.#rain(ms) > .08
     if (CALLERS.has(who)) { const v = callOf(who, all < 1000 ? STILL + all : all), b = v && this.traffic?.parking?.berths.find((q) => q.i === v.i); return caller(who, all < 1000 ? STILL + all : all, this.places[who], b && [b.x, b.y, 1]) }
     if (who === 'coal') { const name = FULL.coal, trade = JOBS.coal, T = this.traffic.truck, at = ms / HOUR, near = [COAL.x - 1, COAL.y, 1.5]; if (T) return { name, trade, near, says: T.V.supper ? T.left > 0 && T.since >= 0 ? `${WHO.coal} is having supper out of a lunch pail, in the cab. The truck is loaded for the evening.` : T.left > 0 ? 'The coal truck is pulling in for supper.' : 'The coal truck is off on its last run of the day.' : T.since < 0 ? 'The coal truck is coming down Mahoning Street.' : T.left > 0 ? `${WHO.coal} is sending a load down the chute, one shovel at a time.` : 'The cellar is full, and the truck is off to the next one.' }; const n = this.traffic.next(at); return { name, trade, near, says: new Date(ms).getUTCDay() === 0 ? 'No deliveries on Sunday.' : hour > 5 && hour < 7 ? `${WHO.coal} is loading the coal truck.` : hour > 19 || hour < 7 ? 'The coal truck is parked for the night.' : `${WHO.coal} is out on a delivery.`, ...(n && { back: n.from * HOUR + 6e4 }) } }
     const o = { name: NAMES[who], trade: TRADE[who], more: remembers(who, B, n, ms) }, walk = step.includes('>'), wall = step.startsWith('wall') && man(who, ms, 0), out = wall || walk || step && outside(L.was?.step.split('>')[1]); if (B.ill(who)) return { ...o, ...back(), says: `${NAMES[who]} is home with a cold.` }

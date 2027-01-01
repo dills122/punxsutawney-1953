@@ -32,6 +32,7 @@ The town began on January 1, 1953, remembers everything since, and never resets.
 | Edith | Schoolteacher | Same minute every school day, library books on Saturday | Ray, Harold, Louise |
 | Ruth | Church organist | Sunday mornings, practice on Thursday evenings | Edith |
 | Al and Pete | Sign painters | A few days each quarter, up on the wall | Joe, Walt |
+| Boots | The shoe store's cat | On the mailbox from about nine, in for lunch and out of the rain; never crosses the street | The pigeons, who do not return it |
 
 ## The two families
 

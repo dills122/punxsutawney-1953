@@ -26,6 +26,7 @@ Click somebody to see who they are and what they are up to.
 - **The Punxsutawney Lantern** comes out every Thursday and prints only what really happened in the painting that week. Click a story to go and see it.
 - **The wall.** Al and Pete paint a new ad over the men's wear shop four times a year, by hand, over several dry days.
 - **The curb.** Cars back into a space, people get out, shop, come back with a parcel, and pull away when there is a gap.
+- **Boots** is the shoe store's cat, ginger with four white paws. She spends the day on top of the mailbox, keeps an eye on the pigeons across the street, and goes in for lunch and when it rains.
 - **Groundhog Day** is on February 2, and the size of the crowd goes by the weekday. There are also New Year's Eve, Easter hats, payday Saturdays, summer thunderstorms, valley fog, and fireworks on the Fourth.
 
 Nobody's day is scripted. [Ordinary Hours](https://github.com/dills122/ordinary-hours) works out each day from a few habits, so days differ and people meet, or just miss each other. The weather is made up too: it follows the time of year, not the forecast.
